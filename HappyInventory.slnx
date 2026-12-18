@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Entity/Entity.csproj" />
+  <Project Path="SharedKernel/SharedKernel.csproj" />
+  <Project Path="Web/Web.csproj" />
+</Solution>

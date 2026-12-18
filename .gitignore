@@ -1,0 +1,29 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+
+# Build
+[Bb]in/
+[Oo]bj/
+
+# Node / Angular
+node_modules/
+.angular/
+dist/
+coverage/
+
+# Logs
+*.log
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets.json
