@@ -8,7 +8,7 @@
   </header>
 
   <div class="hi-card">
-    <div class="hi-card__scroll">
+    <div class="hi-card__scroll hi-card__scroll--capped">
       <table mat-table [dataSource]="this.dataOfTable.Data">
 
         <!-- ID Column -->
@@ -40,7 +40,7 @@
 
         <!-- Add more columns as needed -->
 
-        <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
+        <tr mat-header-row *matHeaderRowDef="columnsToDisplay; sticky: true"></tr>
         <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
       </table>
     </div>
@@ -50,11 +50,16 @@
       No log entries found.
     </div>
 
-    <mat-paginator [length]="this.dataOfTable.DataCount"
-                   [pageSize]="this.dataOfTable.PageSize"
-                   [pageSizeOptions]="[5, 10, 25, 100]"
-                   (page)="onPageChange($event)">
-    </mat-paginator>
+    <!-- Paginator: inside the card footer so it stays below the scroll area.
+         It carries both the page-size selector and the page controls, so no
+         separate "Rows per page" selector is added above this table. -->
+    <div class="hi-card__foot hi-card__foot--flush">
+      <mat-paginator [length]="this.dataOfTable.DataCount"
+                     [pageSize]="this.dataOfTable.PageSize"
+                     [pageSizeOptions]="[5, 10, 25, 100]"
+                     (page)="onPageChange($event)">
+      </mat-paginator>
+    </div>
   </div>
 
 </div>

@@ -10,16 +10,27 @@
     </button>
   </header>
 
-  <div class="hi-toolbar">
+  <div class="hi-toolbar hi-toolbar--split">
     <div class="hi-search">
       <i class="fa fa-search hi-search__icon" aria-hidden="true"></i>
       <input type="text" class="hi-search__input" placeholder="Search..." [(ngModel)]="dataOfTable.keyword"
         (ngModelChange)="onSearch()">
     </div>
+
+    <div class="hi-pagesize">
+      <label class="hi-pagesize__label" for="warehousePageSize">Rows per page</label>
+      <select class="hi-select hi-pagesize__select" id="warehousePageSize" name="warehousePageSize"
+        [(ngModel)]="dataOfTable.PageSize" (ngModelChange)="onSearch()">
+        <option [ngValue]="5">5</option>
+        <option [ngValue]="10">10</option>
+        <option [ngValue]="25">25</option>
+        <option [ngValue]="100">100</option>
+      </select>
+    </div>
   </div>
 
   <div class="hi-card">
-    <div class="hi-card__scroll">
+    <div class="hi-card__scroll hi-card__scroll--capped">
       <table class="hi-table">
         <thead>
           <tr>
@@ -66,20 +77,23 @@
         </tbody>
       </table>
     </div>
-  </div>
 
-  <!-- Pagination -->
-  <nav class="hi-pager" *ngIf="pagesArray.length > 1" aria-label="Pagination">
-    <button type="button" class="hi-pager__btn" [class.is-disabled]="dataOfTable.PageIndex === 0"
-      (click)="changePage(dataOfTable.PageIndex - 1)" aria-label="Previous page">
-      <i class="fas fa-angle-left" aria-hidden="true"></i>
-    </button>
-    <button type="button" class="hi-pager__btn" *ngFor="let page of pagesArray; let idx = index"
-      [class.is-active]="idx === dataOfTable.PageIndex" (click)="changePage(idx)">{{ idx + 1 }}</button>
-    <button type="button" class="hi-pager__btn" [class.is-disabled]="dataOfTable.PageIndex === pagesArray.length - 1"
-      (click)="changePage(dataOfTable.PageIndex + 1)" aria-label="Next page">
-      <i class="fas fa-angle-right" aria-hidden="true"></i>
-    </button>
-  </nav>
+    <!-- Pagination: inside the card so it reads as part of the table -->
+    <div class="hi-card__foot" *ngIf="pagesArray.length > 1">
+      <nav class="hi-pager" aria-label="Pagination">
+        <button type="button" class="hi-pager__btn" [class.is-disabled]="dataOfTable.PageIndex === 0"
+          (click)="changePage(dataOfTable.PageIndex - 1)" aria-label="Previous page">
+          <i class="fas fa-angle-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="hi-pager__btn" *ngFor="let page of pagesArray; let idx = index"
+          [class.is-active]="idx === dataOfTable.PageIndex" (click)="changePage(idx)">{{ idx + 1 }}</button>
+        <button type="button" class="hi-pager__btn"
+          [class.is-disabled]="dataOfTable.PageIndex === pagesArray.length - 1"
+          (click)="changePage(dataOfTable.PageIndex + 1)" aria-label="Next page">
+          <i class="fas fa-angle-right" aria-hidden="true"></i>
+        </button>
+      </nav>
+    </div>
+  </div>
 
 </div>
