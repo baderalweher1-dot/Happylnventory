@@ -22,6 +22,7 @@ export class WarehouseComponent implements OnInit, OnDestroy {
     DataCount: 0
   };
   pagesArray: number[] = [];
+  loading = false;
   constructor(public authService: AuthService, private router: Router,
     public warehouseService: WarehouseService, public dialog: MatDialog) {
   }
@@ -38,12 +39,15 @@ export class WarehouseComponent implements OnInit, OnDestroy {
       pageIndex: this.dataOfTable.PageIndex,
       pageSize: this.dataOfTable.PageSize
     };
+    this.loading = true;
     this.warehouseService.GetAllWarehouses(filter).then((response: any) => {
+      this.loading = false;
       this.dataOfTable.Data = response.data;
       this.dataOfTable.DataCount = response.count;
       const pageCount = Math.ceil(this.dataOfTable.DataCount / this.dataOfTable.PageSize);
       this.pagesArray = Array(pageCount).fill(0);
     }).catch(error => {
+      this.loading = false;
       console.error('Error:', error);
     });
   }

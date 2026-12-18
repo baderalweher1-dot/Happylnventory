@@ -1,77 +1,86 @@
-<nav aria-label="breadcrumb" class="px-4 py-2">
-  <ol class="breadcrumb mb-0">
-    <li class="breadcrumb-item">
-      <a routerLink="/pages/home">Home</a>
-    </li>
-    <li class="breadcrumb-item active" aria-current="page">
-      Users
-    </li>
-  </ol>
-</nav>
-<div class="container mt-3">
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="mb-0">Users List</h4>
-    <button type="button" class="btn btn-success" (click)="onOpenCreateUserModal()">
-      Create User
+<div class="hi-page">
+
+  <header class="hi-page__head">
+    <div>
+      <h1 class="hi-page__title">Users</h1>
+      <p class="hi-page__subtitle">Manage system users and their access.</p>
+    </div>
+    <button type="button" class="hi-btn hi-btn--primary" (click)="onOpenCreateUserModal()">
+      <i class="fa fa-plus" aria-hidden="true"></i> Create User
     </button>
-</div>
-<div class="input-group mb-3">
-  <input type="text"
-         class="form-control"
-         placeholder="Search..."
-         [(ngModel)]="dataOfTable.keyword"
-         (ngModelChange)="onSearch()">
-  <span class="input-group-text"><i class="fa fa-search"></i></span>
-</div>
-  <table class="table table-bordered table-striped">
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Full Name</th>
-        <th>Email</th>
-        <th>Mobile</th>
-        <th>Role</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let user of dataOfTable.Data; let i = index">
-        <td>{{ i + 1 + (dataOfTable.PageIndex * dataOfTable.PageSize) }}</td>
-        <td>{{ user.fullName }}</td>
-        <td>{{ user.email }}</td>
-        <td>{{ user.mobile }}</td>
-        <td>{{ user.roleName }}</td>
-        <td>
-        <button class="btn btn-sm btn-warning me-1" (click)="onEditUser(user)">
-          <i class="fa fa-edit"></i> Edit
-        </button>
-        <button *ngIf="user.roleName !== 'Administrator'" class="btn btn-sm btn-danger me-1" (click)="onDeleteUser(user)">
-          <i class="fa fa-trash"></i> Delete
-        </button>
-        <button class="btn btn-sm btn-secondary" (click)="ChangePassword(user)">
-          <i class="fa fa-lock"></i> Change Password
-        </button>
-       </td>
-      </tr>
-      <tr *ngIf="dataOfTable.Data.length === 0">
-        <td colspan="5" class="text-center">No data found</td>
-      </tr>
-    </tbody>
-  </table>
+  </header>
+
+  <div class="hi-toolbar">
+    <div class="hi-search">
+      <i class="fa fa-search hi-search__icon" aria-hidden="true"></i>
+      <input type="text" class="hi-search__input" placeholder="Search..." [(ngModel)]="dataOfTable.keyword"
+        (ngModelChange)="onSearch()">
+    </div>
+  </div>
+
+  <div class="hi-card">
+    <div class="hi-card__scroll">
+      <table class="hi-table">
+        <thead>
+          <tr>
+            <th class="hi-table__num">#</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Role</th>
+            <th class="hi-table__actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngIf="!loading">
+            <tr *ngFor="let user of dataOfTable.Data; let i = index">
+              <td class="hi-table__num">{{ i + 1 + (dataOfTable.PageIndex * dataOfTable.PageSize) }}</td>
+              <td>{{ user.fullName }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.mobile }}</td>
+              <td>{{ user.roleName }}</td>
+              <td class="hi-table__actions">
+                <button class="hi-btn hi-btn--edit" (click)="onEditUser(user)">
+                  <i class="fa fa-edit" aria-hidden="true"></i> Edit
+                </button>
+                <button *ngIf="user.roleName !== 'Administrator'" class="hi-btn hi-btn--danger"
+                  (click)="onDeleteUser(user)">
+                  <i class="fa fa-trash" aria-hidden="true"></i> Delete
+                </button>
+                <button class="hi-btn hi-btn--muted" (click)="ChangePassword(user)">
+                  <i class="fa fa-lock" aria-hidden="true"></i> Change Password
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="!dataOfTable.Data?.length">
+              <td colspan="6" class="hi-state">
+                <i class="fa fa-inbox hi-state__icon" aria-hidden="true"></i>
+                No users found.
+              </td>
+            </tr>
+          </ng-container>
+          <tr *ngIf="loading">
+            <td colspan="6" class="hi-state">
+              <span class="hi-spinner"></span> Loading users…
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
   <!-- Pagination -->
-  <nav *ngIf="pagesArray.length > 1">
-    <ul class="pagination justify-content-center">
-      <li class="page-item" [class.disabled]="dataOfTable.PageIndex === 0">
-        <a class="page-link" (click)="changePage(dataOfTable.PageIndex - 1)"><i class="fas fa-angle-left"></i></a>
-      </li>
-      <li class="page-item" 
-          *ngFor="let page of pagesArray; let idx = index" 
-          [class.active]="idx === dataOfTable.PageIndex">
-        <a class="page-link" (click)="changePage(idx)">{{ idx + 1 }}</a>
-      </li>
-      <li class="page-item" [class.disabled]="dataOfTable.PageIndex === pagesArray.length - 1">
-        <a class="page-link" (click)="changePage(dataOfTable.PageIndex + 1)"><i class="fas fa-angle-right"></i></a>
-      </li>
-    </ul>
+  <nav class="hi-pager" *ngIf="pagesArray.length > 1" aria-label="Pagination">
+    <button type="button" class="hi-pager__btn" [class.is-disabled]="dataOfTable.PageIndex === 0"
+      (click)="changePage(dataOfTable.PageIndex - 1)" aria-label="Previous page">
+      <i class="fas fa-angle-left" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="hi-pager__btn" *ngFor="let page of pagesArray; let idx = index"
+      [class.is-active]="idx === dataOfTable.PageIndex" (click)="changePage(idx)">{{ idx + 1 }}</button>
+    <button type="button" class="hi-pager__btn" [class.is-disabled]="dataOfTable.PageIndex === pagesArray.length - 1"
+      (click)="changePage(dataOfTable.PageIndex + 1)" aria-label="Next page">
+      <i class="fas fa-angle-right" aria-hidden="true"></i>
+    </button>
   </nav>
+
 </div>

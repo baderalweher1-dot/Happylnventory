@@ -1,66 +1,74 @@
-<nav aria-label="breadcrumb" class="px-4 py-2">
-  <ol class="breadcrumb mb-0">
-    <li class="breadcrumb-item">
-      <a routerLink="/pages/warehouse">Warehouse</a>
-    </li>
-    <li class="breadcrumb-item active" aria-current="page">
-      Items List
-    </li>
-  </ol>
-</nav>
-<div class="container mt-3">
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h4 class="mb-0">Items List</h4>
-</div>
-<div class="input-group mb-3">
-  <input type="text"
-         class="form-control"
-         placeholder="Search..."
-         [(ngModel)]="dataOfTable.keyword"
-         (ngModelChange)="onSearch()">
-  <span class="input-group-text"><i class="fa fa-search"></i></span>
-</div>
-  <table class="table table-bordered table-striped">
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Item Name</th>
-        <th>Cost Price</th>
-        <th>Msrp Price</th>
-        <th>Qty</th>
-        <th>SkuCode</th>
-        <th>Warehouse</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let item of dataOfTable.Data; let i = index">
-        <td>{{ i + 1 + (dataOfTable.PageIndex * dataOfTable.PageSize) }}</td>
-        <td>{{ item.itemName }}</td>
-        <td>{{ item.costPrice }}</td>
-        <td>{{ item.msrpPrice }}</td>
-        <td>{{ item.qty }}</td>
-        <td>{{ item.skuCode }}</td>
-        <td>{{ item.warehouse }}</td>
-      </tr>
-      <tr *ngIf="dataOfTable.Data.length === 0">
-        <td colspan="5" class="text-center">No data found</td>
-      </tr>
-    </tbody>
-  </table>
+<div class="hi-page">
+
+  <header class="hi-page__head">
+    <div>
+      <h1 class="hi-page__title">Warehouse Items</h1>
+      <p class="hi-page__subtitle">View items assigned to this warehouse.</p>
+    </div>
+  </header>
+
+  <div class="hi-toolbar">
+    <div class="hi-search">
+      <i class="fa fa-search hi-search__icon" aria-hidden="true"></i>
+      <input type="text" class="hi-search__input" placeholder="Search..." [(ngModel)]="dataOfTable.keyword"
+        (ngModelChange)="onSearch()">
+    </div>
+  </div>
+
+  <div class="hi-card">
+    <div class="hi-card__scroll">
+      <table class="hi-table">
+        <thead>
+          <tr>
+            <th class="hi-table__num">#</th>
+            <th>Item Name</th>
+            <th>Cost Price</th>
+            <th>Msrp Price</th>
+            <th>Qty</th>
+            <th>SkuCode</th>
+            <th>Warehouse</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngIf="!loading">
+            <tr *ngFor="let item of dataOfTable.Data; let i = index">
+              <td class="hi-table__num">{{ i + 1 + (dataOfTable.PageIndex * dataOfTable.PageSize) }}</td>
+              <td>{{ item.itemName }}</td>
+              <td>{{ item.costPrice }}</td>
+              <td>{{ item.msrpPrice }}</td>
+              <td>{{ item.qty }}</td>
+              <td>{{ item.skuCode }}</td>
+              <td>{{ item.warehouse }}</td>
+            </tr>
+            <tr *ngIf="!dataOfTable.Data?.length">
+              <td colspan="7" class="hi-state">
+                <i class="fa fa-inbox hi-state__icon" aria-hidden="true"></i>
+                No items found for this warehouse.
+              </td>
+            </tr>
+          </ng-container>
+          <tr *ngIf="loading">
+            <td colspan="7" class="hi-state">
+              <span class="hi-spinner"></span> Loading items…
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
   <!-- Pagination -->
-  <nav *ngIf="pagesArray.length > 1">
-    <ul class="pagination justify-content-center">
-      <li class="page-item" [class.disabled]="dataOfTable.PageIndex === 0">
-        <a class="page-link" (click)="changePage(dataOfTable.PageIndex - 1)"><i class="fas fa-angle-left"></i></a>
-      </li>
-      <li class="page-item" 
-          *ngFor="let page of pagesArray; let idx = index" 
-          [class.active]="idx === dataOfTable.PageIndex">
-        <a class="page-link" (click)="changePage(idx)">{{ idx + 1 }}</a>
-      </li>
-      <li class="page-item" [class.disabled]="dataOfTable.PageIndex === pagesArray.length - 1">
-        <a class="page-link" (click)="changePage(dataOfTable.PageIndex + 1)"><i class="fas fa-angle-right"></i></a>
-      </li>
-    </ul>
+  <nav class="hi-pager" *ngIf="pagesArray.length > 1" aria-label="Pagination">
+    <button type="button" class="hi-pager__btn" [class.is-disabled]="dataOfTable.PageIndex === 0"
+      (click)="changePage(dataOfTable.PageIndex - 1)" aria-label="Previous page">
+      <i class="fas fa-angle-left" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="hi-pager__btn" *ngFor="let page of pagesArray; let idx = index"
+      [class.is-active]="idx === dataOfTable.PageIndex" (click)="changePage(idx)">{{ idx + 1 }}</button>
+    <button type="button" class="hi-pager__btn" [class.is-disabled]="dataOfTable.PageIndex === pagesArray.length - 1"
+      (click)="changePage(dataOfTable.PageIndex + 1)" aria-label="Next page">
+      <i class="fas fa-angle-right" aria-hidden="true"></i>
+    </button>
   </nav>
+
 </div>

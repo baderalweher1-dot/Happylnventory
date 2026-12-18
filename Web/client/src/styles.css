@@ -2,3 +2,504 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* ==========================================================================
+   HappyInventory - shared data-table design system.
+   Every rule is namespaced under .hi-page so nothing leaks into screens
+   that have not opted in (Login, Home, Dashboard, dialogs).
+   ========================================================================== */
+
+.hi-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px;
+  color: #0f172a;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* ---------- Page header ---------- */
+.hi-page__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.hi-page__title { margin: 0 0 6px; font-size: 26px; font-weight: 500; }
+.hi-page__subtitle { margin: 0; font-size: 14px; color: #64748b; }
+
+/* ---------- Search ---------- */
+.hi-toolbar { margin-bottom: 16px; }
+.hi-search { position: relative; max-width: 360px; }
+
+.hi-search__icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.hi-search__input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  font: inherit;
+  font-size: 14px;
+  color: #0f172a;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: 0;
+  transition: border-color .18s, box-shadow .18s;
+}
+
+.hi-search__input::placeholder { color: #94a3b8; }
+.hi-search__input:focus { border-color: #05c68d; box-shadow: 0 0 0 3px #e6f9f3; }
+
+/* ---------- Table card ---------- */
+.hi-card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+}
+
+.hi-card__scroll { overflow-x: auto; }
+.hi-card__scroll:focus-visible { outline: 2px solid #05c68d; outline-offset: -2px; }
+
+/* Capped rows area: the table body scrolls on its own so the pagination
+   footer below it stays on screen instead of being pushed down by the rows.
+   Opt-in modifier -- the plain .hi-card__scroll used by the other tables is
+   unaffected. */
+.hi-card__scroll--capped {
+  max-height: 55vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Header stays put while the rows scroll underneath it. The inset shadow
+   replaces the bottom border, which browsers drop on sticky cells. */
+.hi-card__scroll--capped .hi-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 0;
+  box-shadow: inset 0 -1px 0 #e2e8f0;
+}
+
+/* Explicit sizing: a global rule elsewhere zeroes scrollbar width, and this
+   one must stay visible so the scroll area is discoverable. */
+.hi-card__scroll--capped::-webkit-scrollbar { width: 10px !important; height: 10px !important; }
+.hi-card__scroll--capped::-webkit-scrollbar-track { background: transparent !important; }
+.hi-card__scroll--capped::-webkit-scrollbar-thumb {
+  background: #cbd5e1 !important;
+  border: 3px solid #fff;
+  border-radius: 999px;
+}
+.hi-card__scroll--capped::-webkit-scrollbar-thumb:hover { background: #94a3b8 !important; }
+
+/* Pagination strip attached to the bottom of the table card. */
+.hi-card__foot {
+  padding: 12px 16px;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.hi-card__foot .hi-pager { margin-top: 0; }
+
+/* Toolbar variant: search on the left, page-size on the right. */
+.hi-toolbar--split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hi-toolbar--split .hi-search { flex: 1 1 260px; }
+
+.hi-pagesize {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 9px;
+  font-size: 13px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.hi-pagesize__label { margin: 0; }
+
+.hi-pagesize__select {
+  width: auto;
+  min-width: 78px;
+  padding: 9px 32px 9px 12px;
+  font-size: 13.5px;
+  background-position: right 10px center;
+}
+
+.hi-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.hi-table th {
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  text-align: left;
+  white-space: nowrap;
+  color: #64748b;
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.hi-table td {
+  padding: 13px 16px;
+  color: #0f172a;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.hi-table tbody tr:last-child td { border-bottom: 0; }
+.hi-table tbody tr:hover { background: #f8fafc; }
+
+.hi-table__num { width: 56px; color: #64748b; }
+.hi-table__actions { width: 1%; white-space: nowrap; }
+
+/* ---------- Empty / loading states ---------- */
+.hi-state {
+  padding: 42px 20px !important;
+  text-align: center;
+  color: #64748b;
+  font-size: 13.5px;
+}
+
+.hi-table tbody tr:hover .hi-state { background: transparent; }
+.hi-state__icon { display: block; margin-bottom: 10px; font-size: 22px; color: #cbd5e1; }
+
+.hi-spinner {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #05c68d;
+  border-radius: 50%;
+  animation: hi-spin .7s linear infinite;
+}
+
+@keyframes hi-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Buttons ---------- */
+.hi-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+
+.hi-btn + .hi-btn { margin-left: 6px; }
+.hi-btn:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(5, 198, 141, .45); }
+
+.hi-btn--primary { background: #05c68d; }
+.hi-btn--primary:hover { background: #04a877; }
+
+.hi-btn--edit { color: #92400e; background: #fef3c7; border-color: #fde68a; }
+.hi-btn--edit:hover { background: #fde68a; }
+
+.hi-btn--danger { color: #991b1b; background: #fee2e2; border-color: #fecaca; }
+.hi-btn--danger:hover { background: #fecaca; }
+
+.hi-btn--navy { color: #14365f; background: #e8eef6; border-color: #d3e0ee; }
+.hi-btn--navy:hover { background: #d3e0ee; }
+
+.hi-btn--muted { color: #475569; background: #f1f5f9; border-color: #e2e8f0; }
+.hi-btn--muted:hover { background: #e2e8f0; }
+
+.hi-btn--lg { padding: 10px 18px; font-size: 13.5px; }
+
+.hi-btn:disabled { cursor: not-allowed; opacity: .5; }
+.hi-btn--primary:disabled:hover { background: #05c68d; }
+.hi-btn--muted:disabled:hover { background: #f1f5f9; }
+
+/* ---------- Pagination ---------- */
+.hi-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.hi-pager__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  color: #475569;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+
+.hi-pager__btn:hover { background: #f1f5f9; }
+.hi-pager__btn:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(5, 198, 141, .45); }
+.hi-pager__btn.is-active { color: #fff; background: #05c68d; border-color: #05c68d; }
+.hi-pager__btn.is-disabled { opacity: .45; pointer-events: none; }
+
+/* ---------- Logs: Angular Material table + paginator ----------
+   Scoped to .hi-page so no other Material surface is affected. */
+.hi-page .mat-mdc-table { min-width: 760px; background: transparent; }
+.hi-page .mat-mdc-header-row { background: #f1f5f9; }
+
+.hi-page .mat-mdc-header-cell {
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.hi-page .mat-mdc-cell {
+  padding: 13px 16px;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-size: 13.5px;
+  color: #0f172a;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.hi-page .mat-mdc-row:hover { background: #f8fafc; }
+.hi-page .mat-mdc-row:last-child .mat-mdc-cell { border-bottom: 0; }
+
+.hi-page .mat-mdc-paginator {
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  color: #64748b;
+  background: #fff;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1099px) {
+  .hi-page { padding: 26px 22px; }
+}
+
+@media (max-width: 639px) {
+  .hi-page { padding: 22px 16px; }
+  .hi-page__title { font-size: 22px; }
+  .hi-page__head { flex-direction: column; align-items: stretch; }
+  .hi-search { max-width: none; }
+
+  /* Stack search above page-size rather than squeezing them side by side. */
+  .hi-toolbar--split { flex-direction: column; align-items: stretch; }
+  .hi-toolbar--split .hi-search { flex: 0 0 auto; }
+  .hi-pagesize { justify-content: space-between; }
+
+  /* Taller rows area on phones, where vertical space is the scarce resource. */
+  .hi-card__scroll--capped { max-height: 62vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi-spinner { animation: none; }
+  .hi-btn,
+  .hi-pager__btn,
+  .hi-search__input { transition: none; }
+}
+
+/* ==========================================================================
+   HappyInventory - dialogs and form controls.
+   The overlay pane / surface live outside every component view, so they can
+   only be reached from here. `.mat-mdc-dialog-panel` is added by Material to
+   dialog panes only, so mat-select / tooltip overlays are never affected.
+   ========================================================================== */
+
+/* Overrides the inline width/height MatDialog writes onto the pane. */
+.cdk-overlay-pane.mat-mdc-dialog-panel {
+  width: min(520px, calc(100vw - 32px)) !important;
+  max-width: min(520px, calc(100vw - 32px)) !important;
+  height: auto !important;
+  max-height: calc(100vh - 48px) !important;
+}
+
+/* Compact variant for short forms. Falls back to the default width where
+   :has() is unsupported. */
+.cdk-overlay-pane.mat-mdc-dialog-panel:has(.hi-dialog--sm) {
+  width: min(430px, calc(100vw - 32px)) !important;
+  max-width: min(430px, calc(100vw - 32px)) !important;
+}
+
+.mat-mdc-dialog-container { --mdc-dialog-container-shape: 14px; }
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, .35) !important;
+}
+
+.cdk-overlay-backdrop.cdk-overlay-backdrop-showing { background: rgba(11, 31, 58, .45); }
+
+/* ---------- Dialog shell ---------- */
+.hi-dialog {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  color: #0f172a;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.hi-dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 0 0 auto;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.hi-dialog__title { margin: 0; font-size: 17px; font-weight: 500; }
+.hi-dialog__subtitle { margin: 4px 0 0; font-size: 13px; color: #64748b; }
+
+.hi-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  height: 32px;
+  margin: -3px -6px 0 0;
+  padding: 0;
+  font-size: 14px;
+  color: #64748b;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color .18s, color .18s;
+}
+
+.hi-dialog__close:hover { color: #0f172a; background: #f1f5f9; }
+.hi-dialog__close:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(5, 198, 141, .45); }
+
+.hi-dialog__form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Only the body scrolls; header and footer stay put. */
+.hi-dialog__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 20px 24px; }
+
+.hi-dialog__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex: 0 0 auto;
+  padding: 14px 24px;
+  background: #f7f9fc;
+  border-top: 1px solid #e2e8f0;
+}
+
+.hi-dialog__foot .hi-btn + .hi-btn { margin-left: 0; }
+
+/* ---------- Form controls ---------- */
+.hi-field { margin-bottom: 16px; }
+.hi-field:last-child { margin-bottom: 0; }
+.hi-field__label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #0f172a; }
+
+.hi-input,
+.hi-select,
+.hi-textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 13px;
+  font: inherit;
+  font-size: 14px;
+  color: #0f172a;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: 0;
+  transition: border-color .18s, box-shadow .18s;
+}
+
+.hi-textarea { min-height: 92px; resize: vertical; }
+
+.hi-input::placeholder,
+.hi-textarea::placeholder { color: #94a3b8; }
+
+.hi-input:hover,
+.hi-select:hover,
+.hi-textarea:hover { border-color: #cbd5e1; }
+
+.hi-input:focus,
+.hi-select:focus,
+.hi-textarea:focus { border-color: #05c68d; box-shadow: 0 0 0 3px #e6f9f3; }
+
+.hi-input.ng-invalid.ng-touched,
+.hi-select.ng-invalid.ng-touched,
+.hi-textarea.ng-invalid.ng-touched { border-color: #dc2626; }
+
+.hi-field__error { margin-top: 6px; font-size: 12px; line-height: 1.5; color: #dc2626; }
+
+/* Native <select>: the closed control is fully styleable; the open option
+   list is drawn by the OS and cannot be themed. */
+.hi-select {
+  padding-right: 38px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 14px;
+}
+
+.hi-select option { padding: 8px 10px; color: #0f172a; background: #fff; }
+.hi-select option:disabled { color: #94a3b8; }
+
+/* ---------- Dialog responsive ---------- */
+@media (max-width: 575px) {
+  .hi-dialog__head,
+  .hi-dialog__body,
+  .hi-dialog__foot { padding-left: 16px; padding-right: 16px; }
+  .hi-dialog__foot { flex-direction: column-reverse; }
+  .hi-dialog__foot .hi-btn { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hi-dialog__close,
+  .hi-input,
+  .hi-select,
+  .hi-textarea { transition: none; }
+}

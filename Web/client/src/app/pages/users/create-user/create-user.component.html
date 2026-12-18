@@ -1,55 +1,71 @@
-<div class="px-4 py-3">
-  <form #createUserForm="ngForm" (ngSubmit)="onSubmitUser(createUserForm)">
-    <div class="dialog-content px-4 py-3">
-      <div class="mb-3">
-        <label>Full Name</label>
-        <input type="text" class="form-control" name="fullName" #fullName="ngModel"
-         [(ngModel)]="model.fullName" required />
+<div class="hi-dialog">
+
+  <header class="hi-dialog__head">
+    <div>
+      <h2 class="hi-dialog__title">{{ userId ? 'Edit User' : 'Create User' }}</h2>
+      <p class="hi-dialog__subtitle">Account details and system role.</p>
+    </div>
+    <button type="button" class="hi-dialog__close" (click)="dialogRef.close()" aria-label="Close">
+      <i class="fa fa-times" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <form #createUserForm="ngForm" (ngSubmit)="onSubmitUser(createUserForm)" class="hi-dialog__form">
+    <div class="hi-dialog__body">
+
+      <div class="hi-field">
+        <label class="hi-field__label" for="fullName">Full Name</label>
+        <input type="text" id="fullName" class="hi-input" name="fullName" #fullName="ngModel"
+          [(ngModel)]="model.fullName" required />
+        <div *ngIf="fullName.invalid && fullName.touched" class="hi-field__error">
+          <div *ngIf="fullName.errors?.['required']">Full Name is required.</div>
+        </div>
       </div>
-      <div *ngIf="fullName.invalid && fullName.touched" class="text-danger mt-1 ms-1">
-        <div *ngIf="fullName.errors?.['required']">Full Name is required.</div>
+
+      <div class="hi-field">
+        <label class="hi-field__label" for="email">Email</label>
+        <input type="email" id="email" class="hi-input" name="email" #email="ngModel" [(ngModel)]="model.email"
+          required />
+        <div *ngIf="email.invalid && email.touched" class="hi-field__error">
+          <div *ngIf="email.errors?.['required']">Email is required.</div>
+          <div *ngIf="email.errors?.['email']">Invalid email format.</div>
+        </div>
       </div>
-      <div class="mb-3">
-        <label>Email</label>
-        <input type="email" class="form-control" name="email" #email="ngModel"
-        [(ngModel)]="model.email" required />
+
+      <div class="hi-field">
+        <label class="hi-field__label" for="mobile">Mobile</label>
+        <input type="text" id="mobile" class="hi-input" name="mobile" #mobile="ngModel" [(ngModel)]="model.mobile" />
       </div>
-      <div *ngIf="email.invalid && email.touched" class="text-danger mt-1 ms-1">
-        <div *ngIf="email.errors?.['required']">Email is required.</div>
-        <div *ngIf="email.errors?.['email']">Invalid email format.</div>
+
+      <div *ngIf="!userId" class="hi-field">
+        <label class="hi-field__label" for="password">Password</label>
+        <input type="password" id="password" class="hi-input" name="password" minlength="6" #password="ngModel"
+          [(ngModel)]="model.password" required />
+        <div *ngIf="password.invalid && password.touched" class="hi-field__error">
+          <div *ngIf="password.errors?.['required']">Password is required.</div>
+          <div *ngIf="password.errors?.['minlength']">Password must be at least 6 characters.</div>
+        </div>
       </div>
-      <div class="mb-3">
-        <label>Mobile</label>
-        <input type="text" class="form-control" name="mobile" #mobile="ngModel" [(ngModel)]="model.mobile" />
-      </div>
-      <div *ngIf="!userId">
-      <div class="mb-3">
-        <label>Password</label>
-        <input type="password" class="form-control" name="password"  minlength="6" #password="ngModel"
-        [(ngModel)]="model.password" required />
-      </div>
-      <div *ngIf="password.invalid && password.touched" class="text-danger mt-1 ms-1">
-        <div *ngIf="password.errors?.['required']">Password is required.</div>
-        <div *ngIf="password.errors?.['minlength']">Password must be at least 6 characters.</div>
-      </div>
-      </div>
-      <div class="mb-3">
-        <label for="role" class="form-label">Role</label>
-        <select class="form-select" id="role" name="roleId" 
-                #roleId="ngModel"
-                [(ngModel)]="model.roleId">
+
+      <div class="hi-field">
+        <label class="hi-field__label" for="role">Role</label>
+        <select class="hi-select" id="role" name="roleId" #roleId="ngModel" [(ngModel)]="model.roleId">
           <option value="" disabled selected>Select Role</option>
           <option *ngFor="let role of roles" [value]="role.id">
             {{ role.text }}
           </option>
         </select>
       </div>
-      <div *ngIf="!userId" class="d-grid mb-2">
-        <button type="submit" class="btn btn-primary" [disabled]="createUserForm.invalid">Create</button>
-      </div>
-       <div *ngIf="userId" class="d-grid mb-2">
-        <button type="submit" class="btn btn-primary" [disabled]="createUserForm.invalid">Update</button>
-      </div>
+
     </div>
+
+    <footer class="hi-dialog__foot">
+      <button type="button" class="hi-btn hi-btn--muted hi-btn--lg" (click)="dialogRef.close()">Cancel</button>
+      <button *ngIf="!userId" type="submit" class="hi-btn hi-btn--primary hi-btn--lg"
+        [disabled]="createUserForm.invalid">Create</button>
+      <button *ngIf="userId" type="submit" class="hi-btn hi-btn--primary hi-btn--lg"
+        [disabled]="createUserForm.invalid">Update</button>
+    </footer>
   </form>
+
 </div>

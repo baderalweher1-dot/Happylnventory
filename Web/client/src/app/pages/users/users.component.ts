@@ -23,6 +23,7 @@ export class UsersComponent implements OnInit, OnDestroy {
   };
   currentUserRole: string;
   pagesArray: number[] = [];
+  loading = false;
   constructor(public authService: AuthService,
     public usersService: UsersService, public dialog: MatDialog) {
       debugger;
@@ -42,12 +43,15 @@ export class UsersComponent implements OnInit, OnDestroy {
       pageIndex: this.dataOfTable.PageIndex,
       pageSize: this.dataOfTable.PageSize
     };
+    this.loading = true;
     this.usersService.GetAllUsers(filter).then((response: any) => {
+      this.loading = false;
       this.dataOfTable.Data = response.data;
       this.dataOfTable.DataCount = response.count;
       const pageCount = Math.ceil(this.dataOfTable.DataCount / this.dataOfTable.PageSize);
       this.pagesArray = Array(pageCount).fill(0);
     }).catch(error => {
+      this.loading = false;
       console.error('Error:', error);
     });
   }

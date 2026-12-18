@@ -18,6 +18,7 @@ dataOfTable = {
     DataCount: 0
   };
   pagesArray: number[] = [];
+  loading = false;
   warehouseId =null;
   constructor(
     public warehouseService: WarehouseService,
@@ -40,12 +41,15 @@ const filter = {
       pageSize: this.dataOfTable.PageSize,
       Id : this.warehouseId
     };
+  this.loading = true;
   this.warehouseService.GetWarehouseItems(filter).then((response: any) => {
+    this.loading = false;
     this.dataOfTable.Data = response.data;
     this.dataOfTable.DataCount = response.count;
     const pageCount = Math.ceil(this.dataOfTable.DataCount / this.dataOfTable.PageSize);
         this.pagesArray = Array(pageCount).fill(0);
   }).catch(error => {
+    this.loading = false;
     console.error('Error:', error);
   });
 }

@@ -1,53 +1,60 @@
-<div class="container mt-1">
-  <nav aria-label="breadcrumb" class="px-4 py-2">
-  <ol class="breadcrumb mb-0">
-    <li class="breadcrumb-item">
-      <a routerLink="/pages/home">Home</a>
-    </li>
-    <li class="breadcrumb-item active" aria-current="page">
-      Logs
-    </li>
-  </ol>
-</nav>
+<div class="hi-page">
 
-<table mat-table [dataSource]="this.dataOfTable.Data" class="mat-elevation-z8">
+  <header class="hi-page__head">
+    <div>
+      <h1 class="hi-page__title">System Logs</h1>
+      <p class="hi-page__subtitle">Monitor application events and system messages.</p>
+    </div>
+  </header>
 
-  <!-- ID Column -->
-  <ng-container matColumnDef="Id">
-    <th mat-header-cell *matHeaderCellDef> Id </th>
-    <td mat-cell *matCellDef="let element"> {{element.id}} </td>
-  </ng-container>
+  <div class="hi-card">
+    <div class="hi-card__scroll">
+      <table mat-table [dataSource]="this.dataOfTable.Data">
 
-  <!-- Name Column -->
-  <ng-container matColumnDef="Timestamp">
-    <th mat-header-cell *matHeaderCellDef> Timestamp </th>
-    <td mat-cell *matCellDef="let element"> {{element.timestamp}} </td>
-  </ng-container>
+        <!-- ID Column -->
+        <ng-container matColumnDef="Id">
+          <th mat-header-cell *matHeaderCellDef> Id </th>
+          <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+        </ng-container>
 
-    <ng-container matColumnDef="Level">
-    <th mat-header-cell *matHeaderCellDef> Level </th>
-    <td mat-cell *matCellDef="let element"> {{element.level}} </td>
-  </ng-container>
+        <!-- Name Column -->
+        <ng-container matColumnDef="Timestamp">
+          <th mat-header-cell *matHeaderCellDef> Timestamp </th>
+          <td mat-cell *matCellDef="let element"> {{element.timestamp}} </td>
+        </ng-container>
 
-    <ng-container matColumnDef="Exception">
-    <th mat-header-cell *matHeaderCellDef> Exception </th>
-    <td mat-cell *matCellDef="let element"> {{element.exception}} </td>
-  </ng-container>
+        <ng-container matColumnDef="Level">
+          <th mat-header-cell *matHeaderCellDef> Level </th>
+          <td mat-cell *matCellDef="let element"> {{element.level}} </td>
+        </ng-container>
 
-    <ng-container matColumnDef="RenderedMessage">
-    <th mat-header-cell *matHeaderCellDef> Rendered message </th>
-    <td mat-cell *matCellDef="let element"> {{element.renderedMessage}} </td>
-  </ng-container>
+        <ng-container matColumnDef="Exception">
+          <th mat-header-cell *matHeaderCellDef> Exception </th>
+          <td mat-cell *matCellDef="let element"> {{element.exception}} </td>
+        </ng-container>
 
-  <!-- Add more columns as needed -->
+        <ng-container matColumnDef="RenderedMessage">
+          <th mat-header-cell *matHeaderCellDef> Rendered message </th>
+          <td mat-cell *matCellDef="let element"> {{element.renderedMessage}} </td>
+        </ng-container>
 
-  <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
-  <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
-</table>
+        <!-- Add more columns as needed -->
 
-<mat-paginator [length]="this.dataOfTable.DataCount"
-               [pageSize]="this.dataOfTable.PageSize"
-               [pageSizeOptions]="[5, 10, 25, 100]"
-               (page)="onPageChange($event)">
-</mat-paginator>
+        <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
+      </table>
+    </div>
+
+    <div class="hi-state" *ngIf="!dataOfTable.Data?.length">
+      <i class="fa fa-inbox hi-state__icon" aria-hidden="true"></i>
+      No log entries found.
+    </div>
+
+    <mat-paginator [length]="this.dataOfTable.DataCount"
+                   [pageSize]="this.dataOfTable.PageSize"
+                   [pageSizeOptions]="[5, 10, 25, 100]"
+                   (page)="onPageChange($event)">
+    </mat-paginator>
+  </div>
+
 </div>
