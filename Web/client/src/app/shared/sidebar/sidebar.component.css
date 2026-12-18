@@ -1,0 +1,155 @@
+/* HappyInventory - authenticated shell sidebar. Scoped to this component only.
+   Desktop: in-flow rail that collapses 260px -> 76px.
+   Mobile (<992px): fixed off-canvas drawer below the navbar, with backdrop.
+   Drawer/backdrop stay below the CDK overlay (z-index 1000) so Material
+   dialogs always render above them. */
+
+:host {
+  display: block;
+  flex: 0 0 260px;
+  width: 260px;
+  transition: flex-basis .22s ease, width .22s ease;
+}
+
+:host(.collapsed) {
+  flex-basis: 76px;
+  width: 76px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #0b1f3a 0%, #14365f 100%);
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 14px;
+}
+
+.sidebar__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, .72);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 10px;
+  transition: background-color .18s, color .18s;
+}
+
+.sidebar__item:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+}
+
+.sidebar__item:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 2px #05c68d;
+}
+
+.sidebar__item.is-active {
+  color: #fff;
+  background: rgba(5, 198, 141, .15);
+}
+
+/* Green rail marking the active route. */
+.sidebar__item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 22px;
+  background: #05c68d;
+  border-radius: 0 3px 3px 0;
+  transform: translateY(-50%);
+}
+
+.sidebar__item.is-active .sidebar__icon { color: #05c68d; }
+
+.sidebar__icon {
+  flex: 0 0 22px;
+  font-size: 16px;
+  text-align: center;
+  color: rgba(255, 255, 255, .6);
+  transition: color .18s;
+}
+
+.sidebar__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Collapsed rail (desktop only) ---------- */
+:host(.collapsed) .sidebar__item {
+  gap: 0;
+  padding: 11px 0;
+  justify-content: center;
+}
+
+:host(.collapsed) .sidebar__label { display: none; }
+
+.backdrop { display: none; }
+
+/* ---------- Mobile drawer ---------- */
+@media (max-width: 991px) {
+  :host {
+    flex: 0 0 0;
+    width: 0;
+    transition: none;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    z-index: 910;
+    width: 268px;
+    height: auto;
+    box-shadow: 4px 0 18px rgba(15, 23, 42, .28);
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+  }
+
+  :host(.open) .sidebar { transform: none; }
+
+  /* The desktop rail never applies on mobile, even if collapsed is set. */
+  :host(.collapsed) .sidebar__item {
+    gap: 14px;
+    padding: 11px 14px;
+    justify-content: flex-start;
+  }
+
+  :host(.collapsed) .sidebar__label { display: block; }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    background: rgba(11, 31, 58, .5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host,
+  .sidebar,
+  .sidebar__item,
+  .sidebar__icon { transition: none !important; }
+}

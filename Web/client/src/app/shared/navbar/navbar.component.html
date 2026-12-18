@@ -1,14 +1,21 @@
 <!-- src/app/shared/navbar/navbar.component.html -->
 
-<nav class="navbar navbar-expand-lg" style="background: linear-gradient(90deg, #1a237e 60%, #3949ab 100%); box-shadow: 0 2px 12px rgba(0,0,0,0.10);">
-  <div class="container-fluid">
-    <a class="navbar-brand d-flex align-items-center" href="#">
-      <img src="assets/image/main-logo.png" alt="Warehouse System Logo" style="height: 34px; margin-right: 12px; border-radius: 8px;">
-      <span class="fw-bold text-white" style="font-size: 1.35rem; letter-spacing: 1.5px; text-shadow: 0 1px 4px rgba(0,0,0,0.10);">Inventory System</span>
-    </a>
-    <button (click)="onLogout()" class="btn btn-light ms-auto px-4 py-2 fw-semibold" 
-    type="button" style="box-shadow: 0 1px 4px rgba(0,0,0,0.08);">
-      <i class="fas fa-sign-out-alt me-2"></i>Logout
+<nav class="topbar">
+  <div class="topbar__inner">
+
+    <button (click)="onToggleSidebar()" class="topbar__toggle" type="button" aria-label="Toggle navigation">
+      <i class="fa fa-bars" aria-hidden="true"></i>
     </button>
+
+    <a class="topbar__brand" href="#">
+      <img src="assets/image/main-logo.png" alt="HappyInventory Logo" class="topbar__logo">
+      <span class="topbar__name">HappyInventory</span>
+    </a>
+
+    <button (click)="onLogout()" class="topbar__logout" type="button">
+      <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+      <span>Logout</span>
+    </button>
+
   </div>
 </nav>

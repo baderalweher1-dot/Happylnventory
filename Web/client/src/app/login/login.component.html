@@ -1,43 +1,67 @@
-<div class="login-wrapper">
-  <div class="blur-background"></div>
-  <div class="container h-100 d-flex align-items-center justify-content-center">
-    <div class="card login-card shadow-lg">
-      <div class="card-body">
-        <form #login="ngForm" (ngSubmit)="onLogin(login)">
-          <div class="text-center mb-4">
-            <img src="assets/image/main-logo.png" class="img-fluid" style="max-height: 80px;" />
-          </div>
-          <div class="mb-3">
-            <div class="input-group">
-              <span class="input-group-text">
-                <i class="fa fa-user"></i>
-              </span>
-              <input type="email" class="form-control" name="email" #email="ngModel" [(ngModel)]="model.email"
-                placeholder="Username" required email />
-            </div>
-            <div *ngIf="email.invalid && email.touched" class="text-danger mt-1 ms-1">
-              <div *ngIf="email.errors?.['required']">Email is required.</div>
-              <div *ngIf="email.errors?.['email']">Invalid email format.</div>
-            </div>
-          </div>
-          <div class="mb-3">
-            <div class="input-group">
-              <span class="input-group-text">
-                <i class="fa fa-lock"></i>
-              </span>
-              <input type="password" class="form-control" name="password" minlength="5" #password="ngModel"
-                [(ngModel)]="model.password" placeholder="Password" required />
-            </div>
-            <div *ngIf="password.invalid && password.touched" class="text-danger mt-1 ms-1">
-              <div *ngIf="password.errors?.['required']">Password is required.</div>
-              <div *ngIf="password.errors?.['minlength']">Password must be at least 6 characters.</div>
-            </div>
-          </div>
-          <div class="d-grid mb-3">
-            <input type="submit" class="btn btn-primary" value="Login" />
-          </div>
-        </form>
-      </div>
+<div class="auth">
+
+  <section class="auth__brand">
+    <div class="brand">
+      <p class="brand__name">HappyInventory</p>
+      <span class="brand__rule"></span>
+      <p class="brand__tagline">Inventory management, simplified.</p>
+
+      <ul class="brand__features">
+        <li class="brand__item">
+          <span class="brand__icon"><i class="fa fa-cubes" aria-hidden="true"></i></span>
+          <span>Inventory Tracking</span>
+        </li>
+        <li class="brand__item">
+          <span class="brand__icon"><i class="fa fa-warehouse" aria-hidden="true"></i></span>
+          <span>Warehouse Management</span>
+        </li>
+        <li class="brand__item">
+          <span class="brand__icon"><i class="fa fa-chart-line" aria-hidden="true"></i></span>
+          <span>Real-time Insights</span>
+        </li>
+      </ul>
     </div>
-  </div>
+  </section>
+
+  <section class="auth__panel">
+    <div class="auth__card">
+      <img src="assets/image/main-logo.png" class="auth__logo" alt="HappyInventory" />
+
+      <h1 class="auth__title">Welcome back</h1>
+      <p class="auth__subtitle">Sign in to continue to HappyInventory.</p>
+
+      <form #login="ngForm" (ngSubmit)="onLogin(login)" class="auth__form">
+
+        <div class="field">
+          <label class="field__label" for="email">Email</label>
+          <div class="field__control">
+            <i class="fa fa-user field__icon" aria-hidden="true"></i>
+            <input type="email" id="email" class="field__input" name="email" #email="ngModel" [(ngModel)]="model.email"
+              placeholder="you@company.com" required email />
+          </div>
+          <div *ngIf="email.invalid && email.touched" class="field__error" role="alert">
+            <div *ngIf="email.errors?.['required']">Email is required.</div>
+            <div *ngIf="email.errors?.['email']">Invalid email format.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <div class="field__control">
+            <i class="fa fa-lock field__icon" aria-hidden="true"></i>
+            <input type="password" id="password" class="field__input" name="password" minlength="5" #password="ngModel"
+              [(ngModel)]="model.password" placeholder="Enter your password" required />
+          </div>
+          <div *ngIf="password.invalid && password.touched" class="field__error" role="alert">
+            <div *ngIf="password.errors?.['required']">Password is required.</div>
+            <div *ngIf="password.errors?.['minlength']">Password must be at least 6 characters.</div>
+          </div>
+        </div>
+
+        <input type="submit" class="auth__submit" value="Sign in" />
+
+      </form>
+    </div>
+  </section>
+
 </div>

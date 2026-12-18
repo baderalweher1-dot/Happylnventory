@@ -1,0 +1,119 @@
+// HappyInventory - Home dashboard. Scoped to this component only.
+// Per-card accent colours arrive as --accent / --tint custom properties
+// set inline in the template, so one rule set styles all five tiles.
+$primary: #05c68d;
+$primary-subtle: #e6f9f3;
+$page-bg: #f7f9fc;
+$border: #e2e8f0;
+$text: #0f172a;
+$muted: #64748b;
+
+:host {
+  display: block;
+  min-height: calc(100vh - 64px);
+  background: $page-bg;
+}
+
+.dash {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 32px 56px;
+  color: $text;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+.dash__title { margin: 0 0 6px; font-size: 28px; font-weight: 500; }
+.dash__subtitle { margin: 0 0 28px; font-size: 14px; color: $muted; }
+
+.dash__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* ---------- Navigation tiles ---------- */
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+
+  // Accent bar that wipes in across the top on hover / focus.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .22s;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, .09);
+  }
+  &:focus-visible {
+    outline: 0;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px $primary-subtle, 0 0 0 5px $primary;
+  }
+  &:hover::before,
+  &:focus-visible::before { transform: scaleX(1); }
+}
+
+.tile__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 50px;
+  height: 50px;
+  font-size: 19px;
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 12px;
+}
+
+.tile__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile__title { font-size: 16px; font-weight: 500; }
+.tile__text { font-size: 13px; line-height: 1.5; color: $muted; }
+
+.tile__go {
+  margin-left: auto;
+  font-size: 13px;
+  color: #cbd5e1;
+  transition: color .18s, transform .18s;
+}
+.tile:hover .tile__go { color: var(--accent); transform: translateX(3px); }
+
+/* ---------- Tablet: 2 columns ---------- */
+@media (max-width: 1099px) {
+  .dash { padding: 34px 24px 48px; }
+  .dash__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Mobile: single column ---------- */
+@media (max-width: 699px) {
+  .dash { padding: 26px 18px 40px; }
+  .dash__title { font-size: 23px; }
+  .dash__grid { grid-template-columns: 1fr; gap: 14px; }
+  .tile { padding: 18px; gap: 14px; }
+  .tile__icon { flex-basis: 44px; height: 44px; font-size: 17px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .tile:hover,
+  .tile:hover .tile__go { transform: none; }
+}

@@ -1,79 +1,146 @@
-<nav aria-label="breadcrumb" class="px-4 py-2">
-  <ol class="breadcrumb mb-0">
-    <li class="breadcrumb-item">
-      <a routerLink="/pages/home">Home</a>
-    </li>
-    <li class="breadcrumb-item active" aria-current="page">
-      Dashboard
-    </li>
-  </ol>
-</nav>
-<div class="container py-4">
-  <h2 class="mb-4 text-center">Warehouse Inventory Overview</h2>
-  <div class="row mb-4">
-    <div class="col-md-6 mb-3">
-      <div class="card shadow-sm h-100">
-        <div class="card-header bg-success text-white text-center">
-          🔼 Top 10 High Quantity Items
-        </div>
-        <div class="card-body p-0">
-          <table class="table table-striped table-hover mb-0">
-            <thead class="table-light">
-              <tr>
-                <th>Item Name</th>
-                <th>Qty</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let item of dashboardService.topHighItems">
-                <td>{{ item.itemName }}</td>
-                <td>{{ item.quantity }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+<div class="dash">
 
-    <div class="col-md-6 mb-3">
-      <div class="card shadow-sm h-100">
-        <div class="card-header bg-danger text-white text-center">
-          🔽 Top 10 Low Quantity Items
-        </div>
-        <div class="card-body p-0">
-          <table class="table table-striped table-hover mb-0">
-            <thead class="table-light">
+  <header class="dash__head">
+    <h1 class="dash__title">Dashboard</h1>
+    <p class="dash__subtitle">Overview of your inventory and warehouse operations.</p>
+  </header>
+
+  <!-- ---------- KPI cards ---------- -->
+  <section class="kpis">
+
+    <article class="kpi" style="--accent:#ffc107;--tint:#fff7e0">
+      <span class="kpi__icon"><i class="fa fa-cubes" aria-hidden="true"></i></span>
+      <div class="kpi__body">
+        <p class="kpi__label">Total Items</p>
+        <p class="kpi__value">
+          <span class="kpi__skeleton" *ngIf="totalItems.loading"></span>
+          <ng-container *ngIf="!totalItems.loading">{{ totalItems.value !== null ? (totalItems.value | number) : '—'
+            }}</ng-container>
+        </p>
+        <p class="kpi__caption">{{ totalItems.value !== null ? totalItems.caption : 'Unavailable' }}</p>
+      </div>
+    </article>
+
+    <article class="kpi" style="--accent:#28a745;--tint:#e9f7ed">
+      <span class="kpi__icon"><i class="fa fa-warehouse" aria-hidden="true"></i></span>
+      <div class="kpi__body">
+        <p class="kpi__label">Total Warehouses</p>
+        <p class="kpi__value">
+          <span class="kpi__skeleton" *ngIf="totalWarehouses.loading"></span>
+          <ng-container *ngIf="!totalWarehouses.loading">{{ totalWarehouses.value !== null ? (totalWarehouses.value |
+            number) : '—' }}</ng-container>
+        </p>
+        <p class="kpi__caption">{{ totalWarehouses.value !== null ? totalWarehouses.caption : 'Unavailable' }}</p>
+      </div>
+    </article>
+
+    <article class="kpi" style="--accent:#007bff;--tint:#e6f1ff">
+      <span class="kpi__icon"><i class="fa fa-users" aria-hidden="true"></i></span>
+      <div class="kpi__body">
+        <p class="kpi__label">Total Users</p>
+        <p class="kpi__value">
+          <span class="kpi__skeleton" *ngIf="totalUsers.loading"></span>
+          <ng-container *ngIf="!totalUsers.loading">{{ totalUsers.value !== null ? (totalUsers.value | number) : '—'
+            }}</ng-container>
+        </p>
+        <p class="kpi__caption">{{ totalUsers.value !== null ? totalUsers.caption : 'Unavailable' }}</p>
+      </div>
+    </article>
+
+    <article class="kpi" style="--accent:#14365f;--tint:#eef2f7">
+      <span class="kpi__icon"><i class="fa fa-arrow-down-wide-short" aria-hidden="true"></i></span>
+      <div class="kpi__body">
+        <p class="kpi__label">Lowest Stock Level</p>
+        <p class="kpi__value">
+          <span class="kpi__skeleton" *ngIf="lowestStock.loading"></span>
+          <ng-container *ngIf="!lowestStock.loading">{{ lowestStock.value !== null ? (lowestStock.value | number) : '—'
+            }}</ng-container>
+        </p>
+        <p class="kpi__caption" [title]="lowestStock.caption">
+          {{ lowestStock.value !== null ? lowestStock.caption : 'Unavailable' }}
+        </p>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ---------- Inventory distribution ---------- -->
+  <section class="card">
+    <header class="card__head">
+      <h2 class="card__title">Inventory distribution by warehouse</h2>
+      <p class="card__hint">Number of item records held in each warehouse.</p>
+    </header>
+    <div class="card__body">
+      <div class="chart" *ngIf="!chartLoading && dashboardService.warehouseStatus.length">
+        <canvas baseChart [data]="barChartData" [options]="barChartOptions" [type]="barChartType"></canvas>
+      </div>
+      <p class="state" *ngIf="chartLoading">Loading chart…</p>
+      <p class="state" *ngIf="!chartLoading && !dashboardService.warehouseStatus.length">
+        No warehouse data available.
+      </p>
+    </div>
+  </section>
+
+  <!-- ---------- Stock tables ---------- -->
+  <div class="tables">
+
+    <section class="card">
+      <header class="card__head">
+        <h2 class="card__title">Top 10 Highest Stock Items</h2>
+        <p class="card__hint">Ranked by quantity, highest first.</p>
+      </header>
+      <div class="card__body card__body--flush">
+        <div class="tablewrap" *ngIf="!highItemsLoading && highItems.length">
+          <table class="tbl">
+            <thead>
               <tr>
-                <th>Item Name</th>
-                <th>Qty</th>
+                <th class="tbl__rank">#</th>
+                <th>Item</th>
+                <th class="tbl__num">Quantity</th>
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let item of dashboardService.topLowItems">
-                <td>{{ item.itemName }}</td>
-                <td>{{ item.quantity }}</td>
+              <tr *ngFor="let item of highItems; index as i">
+                <td class="tbl__rank">{{ i + 1 }}</td>
+                <td class="tbl__name">{{ item.itemName }}</td>
+                <td class="tbl__num"><span class="pill pill--high">{{ item.quantity | number }}</span></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p class="state" *ngIf="highItemsLoading">Loading…</p>
+        <p class="state" *ngIf="!highItemsLoading && !highItems.length">No item data available.</p>
       </div>
-    </div>
+    </section>
+
+    <section class="card">
+      <header class="card__head">
+        <h2 class="card__title">Top 10 Lowest Stock Items</h2>
+        <p class="card__hint">Ranked by quantity, lowest first.</p>
+      </header>
+      <div class="card__body card__body--flush">
+        <div class="tablewrap" *ngIf="!lowItemsLoading && lowItems.length">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th class="tbl__rank">#</th>
+                <th>Item</th>
+                <th class="tbl__num">Quantity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of lowItems; index as i">
+                <td class="tbl__rank">{{ i + 1 }}</td>
+                <td class="tbl__name">{{ item.itemName }}</td>
+                <td class="tbl__num"><span class="pill pill--low">{{ item.quantity | number }}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="state" *ngIf="lowItemsLoading">Loading…</p>
+        <p class="state" *ngIf="!lowItemsLoading && !lowItems.length">No item data available.</p>
+      </div>
+    </section>
+
   </div>
-<div class="row">
-  <div class="col-12">
-    <div class="card shadow-sm">
-      <div class="card-header bg-primary text-white text-center">
-        📊 Stock Overview Chart
-      </div>
-      <div class="card-body py-4 px-3"> 
-        <canvas baseChart
-          [data]="barChartData"
-          [options]="barChartOptions"
-          [type]="barChartType"
-          height="180">
-        </canvas>
-      </div>
-    </div>
-  </div>
-</div>
 </div>

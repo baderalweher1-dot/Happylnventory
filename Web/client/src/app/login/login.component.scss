@@ -1,36 +1,133 @@
-.login-wrapper {
-  position: relative;
-  height: 100vh;
-  width: 100%;
-  overflow: hidden;
-  background-color: #f8f9fa;
+// HappyInventory - Login. Scoped to this component only.
+$primary: #05c68d;
+$primary-hover: #04a877;
+$primary-subtle: #e6f9f3;
+$navy: #0b1f3a;
+$navy-2: #14365f;
+$page-bg: #f7f9fc;
+$border: #e2e8f0;
+$text: #0f172a;
+$muted: #64748b;
+$error: #dc2626;
+
+:host { display: block; }
+
+.auth {
+  display: flex;
+  min-height: 100vh;
+  background: $page-bg;
+  color: $text;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
 }
-.blur-background {
-  background-image: url("/assets/image/login-bg.jpg");
-  background-size: cover;
-  background-position: center;
-  filter: blur(8px);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  background: linear-gradient(180deg, rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
+
+/* ---------- Brand panel ---------- */
+.auth__brand {
+  flex: 0 0 58%;
+  display: flex;
+  align-items: center;
+  padding: 64px 56px;
+  color: #fff;
+  // Decorative glows + base gradient, layered in a single declaration (no image assets).
+  background:
+    radial-gradient(420px circle at 108% -8%, rgba(5, 198, 141, .32), transparent 70%),
+    radial-gradient(340px circle at -6% 106%, rgba(255, 255, 255, .1), transparent 70%),
+    linear-gradient(145deg, $navy 0%, $navy-2 100%);
 }
-.login-card {
-  width: 100%;
-  max-width: 400px;
-  z-index: 1;
-  background-color: rgba(255, 255, 255, 0.314);
+
+.brand { max-width: 470px; }
+.brand__name { margin: 0; font-size: 34px; font-weight: 500; letter-spacing: .3px; }
+.brand__rule { display: block; width: 52px; height: 3px; margin: 20px 0; background: $primary; border-radius: 2px; }
+.brand__tagline { margin: 0 0 44px; font-size: 17px; font-weight: 300; line-height: 1.6; color: rgba(255, 255, 255, .78); }
+
+.brand__features { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.brand__item { display: flex; align-items: center; gap: 14px; font-size: 15px; color: rgba(255, 255, 255, .92); }
+.brand__icon {
+  display: flex; align-items: center; justify-content: center;
+  flex: 0 0 40px; height: 40px;
+  font-size: 15px; color: $primary;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .13);
   border-radius: 10px;
-  padding: 30px 25px;
-  backdrop-filter: blur(10px);
 }
-.btn-primary {
-  background-color: #05c68d;
-  border-color: #05c68d;
+
+/* ---------- Login panel ---------- */
+.auth__panel {
+  flex: 1 1 42%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: #fff;
 }
-.input-group-text i {
-  color: #05c68d;
+.auth__card { width: 100%; max-width: 380px; }
+.auth__logo { display: block; max-width: 100%; max-height: 58px; margin-bottom: 30px; }
+.auth__title { margin: 0 0 8px; font-size: 26px; font-weight: 500; }
+.auth__subtitle { margin: 0 0 32px; font-size: 14px; color: $muted; }
+
+.field { margin-bottom: 18px; }
+.field__label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 500; }
+.field__control { position: relative; display: flex; align-items: center; }
+.field__icon { position: absolute; left: 14px; font-size: 14px; color: $muted; pointer-events: none; transition: color .2s; }
+
+.field__input {
+  width: 100%;
+  padding: 12px 14px 12px 40px;
+  font: inherit;
+  font-size: 14px;
+  color: $text;
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: 8px;
+  outline: 0;
+  transition: border-color .2s, box-shadow .2s;
+
+  &::placeholder { color: #94a3b8; }
+  &:focus { border-color: $primary; box-shadow: 0 0 0 3px $primary-subtle; }
+  &.ng-invalid.ng-touched { border-color: $error; }
+}
+.field__control:focus-within .field__icon { color: $primary; }
+.field__error { margin-top: 6px; font-size: 12px; color: $error; }
+
+.auth__submit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 16px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: $primary;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color .2s, box-shadow .2s, transform .1s;
+
+  &:hover { background: $primary-hover; }
+  &:active { transform: translateY(1px); }
+  &:focus-visible { outline: 0; box-shadow: 0 0 0 3px #fff, 0 0 0 5px $primary; }
+}
+
+/* ---------- Tablet: brand becomes a header ---------- */
+@media (max-width: 1024px) {
+  .auth { flex-direction: column; }
+  .auth__brand { flex: none; padding: 34px 32px; text-align: center; }
+  .brand { max-width: none; margin: 0 auto; }
+  .brand__name { font-size: 27px; }
+  .brand__rule { margin: 14px auto; }
+  .brand__tagline { margin-bottom: 26px; font-size: 15px; }
+  .brand__features { grid-auto-flow: column; justify-content: center; gap: 30px; }
+  .brand__item { flex-direction: column; gap: 10px; font-size: 13px; }
+  .auth__panel { padding: 40px 24px; }
+}
+
+/* ---------- Mobile: form only ---------- */
+@media (max-width: 640px) {
+  .auth__brand { display: none; }
+  .auth__panel { align-items: flex-start; padding: 44px 22px; }
+  .auth__title { font-size: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .auth__submit:active { transform: none; }
 }

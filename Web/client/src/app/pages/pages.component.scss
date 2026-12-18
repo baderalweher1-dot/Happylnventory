@@ -1,6 +1,18 @@
-.content-page {
-  min-height: 100vh;
+// Authenticated shell: sidebar rail + main content, sitting under the navbar.
+.layout {
+  display: flex;
 }
+
+.content-page {
+  flex: 1 1 auto;
+  // Without min-width:0 a wide table inside a flex child widens the whole
+  // layout instead of scrolling internally.
+  min-width: 0;
+  min-height: calc(100vh - 64px);
+  overflow-x: auto;
+}
+
+// Navbar is 64px at every width, so no per-breakpoint override is needed.
 .pages-wrap {
   position: absolute;
   width: 100%;
@@ -43,8 +55,10 @@
   flex: 1;
   //display: flex;
   //flex-direction: row;
-  background: #f5f7f9;
-  overflow-x: hidden;
+  background: #f7f9fc;
+  // No overflow-x here: it would make .pages-body a scroll container and stop
+  // the sidebar's position:sticky from engaging. Horizontal containment is
+  // handled by .content-page (min-width:0 + overflow-x:auto) instead.
 
 .pages-content {
     padding: 0px;

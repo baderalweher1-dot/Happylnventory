@@ -1,0 +1,40 @@
+<!-- src/app/shared/sidebar/sidebar.component.html -->
+
+<div class="backdrop" *ngIf="drawerOpen" (click)="onBackdropClick()"></div>
+
+<aside class="sidebar">
+  <nav class="sidebar__nav">
+
+    <a class="sidebar__item" routerLink="/pages/dashboard" routerLinkActive="is-active" (click)="onNavigate()"
+      [attr.title]="collapsed ? 'Dashboard' : null">
+      <i class="fa fa-chart-line sidebar__icon" aria-hidden="true"></i>
+      <span class="sidebar__label">Dashboard</span>
+    </a>
+
+    <a class="sidebar__item" routerLink="/pages/users" routerLinkActive="is-active" (click)="onNavigate()"
+      [attr.title]="collapsed ? 'Users' : null">
+      <i class="fa fa-users sidebar__icon" aria-hidden="true"></i>
+      <span class="sidebar__label">Users</span>
+    </a>
+
+    <a class="sidebar__item" routerLink="/pages/warehouse" routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: false }" (click)="onNavigate()"
+      [attr.title]="collapsed ? 'Warehouse' : null">
+      <i class="fa fa-warehouse sidebar__icon" aria-hidden="true"></i>
+      <span class="sidebar__label">Warehouse</span>
+    </a>
+
+    <a class="sidebar__item" routerLink="/pages/items" routerLinkActive="is-active" (click)="onNavigate()"
+      [attr.title]="collapsed ? 'Items' : null">
+      <i class="fa fa-cubes sidebar__icon" aria-hidden="true"></i>
+      <span class="sidebar__label">Items</span>
+    </a>
+
+    <a *ngIf="isAdmin" class="sidebar__item" routerLink="/pages/serilog" routerLinkActive="is-active"
+      (click)="onNavigate()" [attr.title]="collapsed ? 'Logs' : null">
+      <i class="fa fa-file-lines sidebar__icon" aria-hidden="true"></i>
+      <span class="sidebar__label">Logs</span>
+    </a>
+
+  </nav>
+</aside>

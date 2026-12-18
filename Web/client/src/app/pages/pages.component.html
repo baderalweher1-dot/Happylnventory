@@ -2,8 +2,12 @@
 <div class="pages-body">
   <app-navbar></app-navbar>
 
-  <div class="content-page">
-    <router-outlet></router-outlet>
+  <div class="layout">
+    <app-sidebar></app-sidebar>
+
+    <main class="content-page">
+      <router-outlet></router-outlet>
+    </main>
   </div>
 
 </div>

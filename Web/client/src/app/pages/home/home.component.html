@@ -1,65 +1,57 @@
-<div id="content-top">
-  <div class="content-wrap">
-    <div class="row">
-    </div>
-  </div>
-</div>
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6 mb-4">
-      <a href="/pages/dashboard" class="text-decoration-none">
-        <div class="card shadow-sm h-100 text-white" style="background: #17a2b8;">
-          <div class="card-body text-center">
-            <i class="bi bi-bar-chart-fill" style="font-size: 2.5rem;"></i>
-            <h5 class="card-title mt-2">Dashboard</h5>
-            <p class="card-text">View analytics and reports.</p>
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-6 mb-4">
-      <a href="/pages/users" class="text-decoration-none">
-        <div class="card shadow-sm h-100 text-white" style="background: #007bff;">
-          <div class="card-body text-center">
-            <i class="fas fa-users" style="font-size: 2.5rem;"></i>
-            <h5 class="card-title mt-2">Users</h5>
-            <p class="card-text">Manage users of the system.</p>
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-6 mb-4">
-      <a href="/pages/warehouse" class="text-decoration-none">
-        <div class="card shadow-sm h-100 text-white" style="background: #28a745;">
-          <div class="card-body text-center">
-            <i class="bi bi-building" style="font-size: 2.5rem;"></i>
-            <h5 class="card-title mt-2">Warehouse</h5>
-            <p class="card-text">View and manage warehouses.</p>
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-6 mb-4">
-      <a href="/pages/items" class="text-decoration-none">
-        <div class="card shadow-sm h-100 text-white" style="background: #ffc107;">
-          <div class="card-body text-center">
-            <i class="bi bi-box-seam" style="font-size: 2.5rem;"></i>
-            <h5 class="card-title mt-2">Items</h5>
-            <p class="card-text">Browse and manage items.</p>
-          </div>
-        </div>
-      </a>
-    </div>
-    <div *ngIf="this.currentUserRole === 'Admin'" class="col-md-6 mb-4">
-      <a href="/pages/serilog" class="text-decoration-none">
-        <div class="card shadow-sm h-100 text-white" style="background: linear-gradient(135deg, #4e54c8, #8f94fb);">
-          <div class="card-body text-center">
-            <i class="bi bi-journal-text" style="font-size: 2.5rem; color: #ffc107;"></i>
-            <h5 class="card-title mt-2">Logs</h5>
-            <p class="card-text">View Logs.</p>
-          </div>
-        </div>
-      </a>
-    </div>
+<div class="dash">
+
+  <header class="dash__head">
+    <h1 class="dash__title">Dashboard</h1>
+    <p class="dash__subtitle">Quick access to your HappyInventory workspace.</p>
+  </header>
+
+  <div class="dash__grid">
+
+    <a href="/pages/dashboard" class="tile" style="--accent:#17a2b8;--tint:#e8f6f8">
+      <span class="tile__icon"><i class="fa fa-chart-line" aria-hidden="true"></i></span>
+      <span class="tile__body">
+        <span class="tile__title">Dashboard</span>
+        <span class="tile__text">View analytics and reports.</span>
+      </span>
+      <i class="fa fa-chevron-right tile__go" aria-hidden="true"></i>
+    </a>
+
+    <a href="/pages/users" class="tile" style="--accent:#007bff;--tint:#e6f1ff">
+      <span class="tile__icon"><i class="fa fa-users" aria-hidden="true"></i></span>
+      <span class="tile__body">
+        <span class="tile__title">Users</span>
+        <span class="tile__text">Manage users of the system.</span>
+      </span>
+      <i class="fa fa-chevron-right tile__go" aria-hidden="true"></i>
+    </a>
+
+    <a href="/pages/warehouse" class="tile" style="--accent:#28a745;--tint:#e9f7ed">
+      <span class="tile__icon"><i class="fa fa-warehouse" aria-hidden="true"></i></span>
+      <span class="tile__body">
+        <span class="tile__title">Warehouse</span>
+        <span class="tile__text">View and manage warehouses.</span>
+      </span>
+      <i class="fa fa-chevron-right tile__go" aria-hidden="true"></i>
+    </a>
+
+    <a href="/pages/items" class="tile" style="--accent:#ffc107;--tint:#fff7e0">
+      <span class="tile__icon"><i class="fa fa-cubes" aria-hidden="true"></i></span>
+      <span class="tile__body">
+        <span class="tile__title">Items</span>
+        <span class="tile__text">Browse and manage items.</span>
+      </span>
+      <i class="fa fa-chevron-right tile__go" aria-hidden="true"></i>
+    </a>
+
+    <a *ngIf="this.currentUserRole === 'Admin'" href="/pages/serilog" class="tile"
+      style="--accent:#4e54c8;--tint:#ecedfa">
+      <span class="tile__icon"><i class="fa fa-file-lines" aria-hidden="true"></i></span>
+      <span class="tile__body">
+        <span class="tile__title">Logs</span>
+        <span class="tile__text">View Logs.</span>
+      </span>
+      <i class="fa fa-chevron-right tile__go" aria-hidden="true"></i>
+    </a>
+
   </div>
 </div>

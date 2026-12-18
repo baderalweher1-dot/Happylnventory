@@ -23,7 +23,7 @@ export class LoginComponent {
     this.authService.login(this.model).then((success => {
       if (success as boolean) {
         alert("You have successfully logged in.");
-        this.router.navigateByUrl('/pages/home');
+        this.router.navigateByUrl('/pages/dashboard');
       } else {
         alert("Login error");
         localStorage.clear();
