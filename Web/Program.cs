@@ -1,17 +1,92 @@
 // NOTE: Microsoft.OpenApi v2 (pulled in by Swashbuckle.AspNetCore 10.3.1) moved every model type
 // out of Microsoft.OpenApi.Models and into Microsoft.OpenApi. WarehouseSystem's
 // "using Microsoft.OpenApi.Models;" no longer resolves.
+using Domain.Interface;
+using Domain.Repositories;
+using Domain.Service;
+using Entity.Context;
+using Entity.Repositories;
+using Entity.SeedData;
+using Entity.WorkContext;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using Serilog;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+var Configuration = builder.Configuration;
+
+
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Information()
+    .WriteTo.SQLite(
+        sqliteDbPath: Environment.CurrentDirectory + @"/Logs.db", // or path to your DB file
+        tableName: "Logs"
+    ).CreateLogger();
+
+
+builder.Host.UseSerilog();
 
 // Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+
+Log.Logger.Error("Test");
+
+// Configure DbContext
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        x => x.MigrationsAssembly("Web")
+    ));
+
+
+#region "Authentication"
+//JWT API authentication service
+var key = Encoding.ASCII.GetBytes(Configuration.GetSection("AppSettings:Token").Value);
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(key),
+            ValidateIssuer = false,
+            ValidateAudience = false,
+            SaveSigninToken = true,
+            ValidateLifetime = true,
+        };
+    });
+#endregion
+
+// Dependency Injection
+builder.Services.AddScoped<SessionProvider>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IWarehouseService, WarehouseService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+builder.Services.AddScoped<IItemService, ItemsService>();
+builder.Services.AddScoped<ILogsService, LogsService>();
+
+builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+
+
+#region "CORS"
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CorsPolicy-public",
+        builder => builder.SetIsOriginAllowed(origin => true)  //WithOrigins and define a specific origin to be allowed (e.g. https://mydomain.com)
+            .AllowAnyMethod()
+            .AllowAnyHeader()
+    .AllowCredentials()
+    .Build());
+});
+#endregion
 
 // Swagger
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 
 #region "Swagger API"
@@ -37,18 +112,65 @@ builder.Services.AddSwaggerGen(c =>
     {
         { new OpenApiSecuritySchemeReference("Bearer", document), new List<string>() }
     });
+
 });
 #endregion
 
+builder.Services.AddSpaStaticFiles(configuration =>
+{
+    configuration.RootPath = "client/dist/client/browser";
+});
+
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    app.UseDeveloperExceptionPage();
     app.MapOpenApi();
 }
 
+// Run seeders
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    try
+    {
+        if (!dbContext.Roles.Any())
+            SeedRole.Seed(dbContext);
+
+        if (!dbContext.Users.Any())
+            SeedUser.Seed(dbContext);
+
+        if (!dbContext.Countries.Any())
+            SeedCountries.Seed(dbContext);
+
+        if (!dbContext.Warehouses.Any())
+            SeedWarehouse.Seed(dbContext);
+
+        if (!dbContext.WarehouseItems.Any())
+            SeedItems.Seed(dbContext);
+    }
+    catch (Exception ex)
+    {
+        // WarehouseSystem's message here was already corrupted to literal '?' characters in the
+        // source file, so it could not be carried over verbatim.
+        Console.WriteLine($"An error occurred while running the seeders: {ex.Message}");
+        throw;
+    }
+}
+
+
+// Configure middleware
 app.UseHttpsRedirection();
+
+app.UseStaticFiles();
+app.UseDefaultFiles();
+app.UseSpaStaticFiles();
+
+app.UseCors("CorsPolicy-public");  //apply to every request
+
+
+app.UseRouting();
 
 app.UseSwagger();
 app.UseSwaggerUI(c =>
@@ -57,8 +179,21 @@ app.UseSwaggerUI(c =>
     c.RoutePrefix = "swagger";
 });
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+
+
+app.UseSpa(spa =>
+{
+    spa.Options.SourcePath = "client/dist/client/browser";
+
+    //if (app.Environment.IsDevelopment())
+    //{
+    //    spa.UseProxyToSpaDevelopmentServer("http://localhost:4200");
+    //}
+});
 
 app.Run();

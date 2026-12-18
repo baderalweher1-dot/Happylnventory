@@ -1,0 +1,39 @@
+﻿[
+  {
+    "Id": "fd02cef4-d6af-429b-92b4-8c95ca0bb07e",
+    "FullName": "System",
+    "Email": "admin@happywarehouse.com",
+    "Mobile": "0780052253",
+    "RoleId": "d37c877e-3ef2-4aa2-a237-8be4f4725731",
+    "CreatedBy": "Seed",
+    "CreatedOn": "2025-07-03T00:00:00Z",
+    "ModifiedBy": null,
+    "ModifiedOn": null,
+    "Active": 1
+  },
+  {
+    "Id": "b44cb9ab-e71c-40bf-8188-547906c1ab05",
+    "FullName": "System",
+    "Email": "moh@gmail.com",
+    "Mobile": "0780052253",
+    "RoleId": "333e8827-5673-49fd-a7d7-775571dfbabc",
+    "CreatedBy": "Seed",
+    "CreatedOn": "2025-07-03T00:00:00Z",
+    "ModifiedBy": null,
+    "ModifiedOn": null,
+    "Active": 1
+  },
+  {
+    "Id": "9e5de134-04f8-4f8d-8f8c-6b4eb537c1cd",
+    "FullName": "System",
+    "Email": "ahm@gmail.com",
+    "Mobile": "0780052253",
+    "RoleId": "9838ec29-da1f-4911-a417-c25b758f5ce1",
+    "CreatedBy": "Seed",
+    "CreatedOn": "2025-07-03T00:00:00Z",
+    "ModifiedBy": null,
+    "ModifiedOn": null,
+    "Active": 1
+  }
+]
+
