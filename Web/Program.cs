@@ -129,12 +129,21 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-// Run seeders
+// Apply pending migrations, then run seeders
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     try
     {
+        // Bring the schema up to date before anything queries it. This runs on the
+        // AppDbContext registered above, so it reuses the existing DefaultConnection
+        // and the "Web" migrations assembly -- no second context or connection.
+        // Migrate() is used rather than EnsureCreated() so the __EFMigrationsHistory
+        // table stays authoritative and future migrations keep working. It is a no-op
+        // when the database is already up to date, and on a freshly cloned repository
+        // it creates every table (Roles included) before the seeders below run.
+        dbContext.Database.Migrate();
+
         if (!dbContext.Roles.Any())
             SeedRole.Seed(dbContext);
 
@@ -159,7 +168,7 @@ using (var scope = app.Services.CreateScope())
     {
         // WarehouseSystem's message here was already corrupted to literal '?' characters in the
         // source file, so it could not be carried over verbatim.
-        Console.WriteLine($"An error occurred while running the seeders: {ex.Message}");
+        Console.WriteLine($"An error occurred while migrating or seeding the database: {ex.Message}");
         throw;
     }
 }
