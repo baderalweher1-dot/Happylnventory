@@ -30,6 +30,11 @@
       <h1 class="auth__title">Welcome back</h1>
       <p class="auth__subtitle">Sign in to continue to HappyInventory.</p>
 
+      <p class="auth__alert" *ngIf="errorMessage" role="alert">
+        <i class="fa fa-circle-exclamation" aria-hidden="true"></i>
+        {{ errorMessage }}
+      </p>
+
       <form #login="ngForm" (ngSubmit)="onLogin(login)" class="auth__form">
 
         <div class="field">

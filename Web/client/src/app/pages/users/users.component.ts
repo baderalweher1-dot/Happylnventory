@@ -24,6 +24,8 @@ export class UsersComponent implements OnInit, OnDestroy {
   currentUserRole: string;
   pagesArray: number[] = [];
   loading = false;
+  /** Mirrors Entity.SystemUsers.DefaultAdminEmail on the backend. */
+  private readonly defaultAdminEmail = 'admin@happywarehouse.com';
   constructor(public authService: AuthService,
     public usersService: UsersService, public dialog: MatDialog) {
       debugger;
@@ -103,17 +105,30 @@ export class UsersComponent implements OnInit, OnDestroy {
       }
     });
   }
+  /**
+   * True only for the built-in administrator, never for every Admin-role user.
+   * The backend enforces the same rule; this only hides the control.
+   */
+  isDefaultAdmin(user: any): boolean {
+    return (user?.email || '').toLowerCase() === this.defaultAdminEmail;
+  }
+
   onDeleteUser(user: any) {
     if (confirm(`Are you sure you want to delete user ${user.fullName}?`)) {
       this.usersService.RemoveUser(user.id).then((res: any) => {
-        if (res) {
+        if (res && res.isSuccessfull) {
           this.loadUsers();
+          return;
         }
-        console.log('User deleted successfully:', res);
+        // Backend rejected it (e.g. the default admin). Surface its reason.
+        const reason = res && res.errors && res.errors.length
+          ? res.errors[0]
+          : 'Failed to delete user.';
+        alert(reason);
       }).catch((err) => {
         console.error('Failed to delete user', err);
+        alert('Failed to delete user.');
       });
-      console.log('Delete user:', user);
     }
   }
 

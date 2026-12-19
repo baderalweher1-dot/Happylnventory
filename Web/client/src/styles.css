@@ -180,6 +180,19 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 .hi-table__num { width: 56px; color: #64748b; }
 .hi-table__actions { width: 1%; white-space: nowrap; }
 
+/* ---------- Status badge ---------- */
+.hi-badge {
+  display: inline-block;
+  padding: 3px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.hi-badge--active { color: #047857; background: #e6f9f3; }
+.hi-badge--inactive { color: #475569; background: #f1f5f9; }
+
 /* ---------- Empty / loading states ---------- */
 .hi-state {
   padding: 42px 20px !important;
@@ -478,6 +491,7 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 .hi-textarea.ng-invalid.ng-touched { border-color: #dc2626; }
 
 .hi-field__error { margin-top: 6px; font-size: 12px; line-height: 1.5; color: #dc2626; }
+.hi-field__hint { margin-top: 6px; font-size: 12px; line-height: 1.5; color: #64748b; }
 
 /* Native <select>: the closed control is fully styleable; the open option
    list is drawn by the OS and cannot be themed. */

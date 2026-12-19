@@ -49,12 +49,27 @@
 
       <div class="hi-field">
         <label class="hi-field__label" for="role">Role</label>
-        <select class="hi-select" id="role" name="roleId" #roleId="ngModel" [(ngModel)]="model.roleId">
+        <select class="hi-select" id="role" name="roleId" #roleId="ngModel" [(ngModel)]="model.roleId" required>
           <option value="" disabled selected>Select Role</option>
           <option *ngFor="let role of roles" [value]="role.id">
             {{ role.text }}
           </option>
         </select>
+        <div *ngIf="roleId.invalid && roleId.touched" class="hi-field__error">
+          <div *ngIf="roleId.errors?.['required']">Role is required.</div>
+        </div>
+      </div>
+
+      <div class="hi-field">
+        <label class="hi-field__label" for="active">Status</label>
+        <select class="hi-select" id="active" name="active" #active="ngModel" [(ngModel)]="model.active" required
+          [disabled]="isDefaultAdmin">
+          <option [ngValue]="true">Active</option>
+          <option [ngValue]="false">Inactive</option>
+        </select>
+        <div *ngIf="isDefaultAdmin" class="hi-field__hint">
+          The default administrator cannot be deactivated.
+        </div>
       </div>
 
     </div>

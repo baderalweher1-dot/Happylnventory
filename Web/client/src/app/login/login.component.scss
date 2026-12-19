@@ -64,6 +64,20 @@ $error: #dc2626;
 .auth__title { margin: 0 0 8px; font-size: 26px; font-weight: 500; }
 .auth__subtitle { margin: 0 0 32px; font-size: 14px; color: $muted; }
 
+.auth__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 20px;
+  padding: 11px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
+
 .field { margin-bottom: 18px; }
 .field__label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 500; }
 .field__control { position: relative; display: flex; align-items: center; }

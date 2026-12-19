@@ -40,6 +40,7 @@
             <th>Email</th>
             <th>Mobile</th>
             <th>Role</th>
+            <th>Status</th>
             <th class="hi-table__actions">Actions</th>
           </tr>
         </thead>
@@ -51,12 +52,17 @@
               <td>{{ user.email }}</td>
               <td>{{ user.mobile }}</td>
               <td>{{ user.roleName }}</td>
+              <td>
+                <span class="hi-badge" [class.hi-badge--active]="user.active"
+                  [class.hi-badge--inactive]="!user.active">
+                  {{ user.active ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
               <td class="hi-table__actions">
                 <button class="hi-btn hi-btn--edit" (click)="onEditUser(user)">
                   <i class="fa fa-edit" aria-hidden="true"></i> Edit
                 </button>
-                <button *ngIf="user.roleName !== 'Administrator'" class="hi-btn hi-btn--danger"
-                  (click)="onDeleteUser(user)">
+                <button *ngIf="!isDefaultAdmin(user)" class="hi-btn hi-btn--danger" (click)="onDeleteUser(user)">
                   <i class="fa fa-trash" aria-hidden="true"></i> Delete
                 </button>
                 <button class="hi-btn hi-btn--muted" (click)="ChangePassword(user)">
@@ -65,14 +71,14 @@
               </td>
             </tr>
             <tr *ngIf="!dataOfTable.Data?.length">
-              <td colspan="6" class="hi-state">
+              <td colspan="7" class="hi-state">
                 <i class="fa fa-inbox hi-state__icon" aria-hidden="true"></i>
                 No users found.
               </td>
             </tr>
           </ng-container>
           <tr *ngIf="loading">
-            <td colspan="6" class="hi-state">
+            <td colspan="7" class="hi-state">
               <span class="hi-spinner"></span> Loading users…
             </td>
           </tr>

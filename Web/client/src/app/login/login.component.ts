@@ -14,16 +14,22 @@ export class LoginComponent {
     email: ''
   };
   isValidFormSubmitted = false;
+  /** Shown inline on the login panel; not used for invalid credentials. */
+  errorMessage = '';
   onLogin(form: NgForm) {
     this.isValidFormSubmitted = true;
     if (form.invalid) {
       this.isValidFormSubmitted = false;
       return;
     }
-    this.authService.login(this.model).then((success => {
-      if (success as boolean) {
+    this.errorMessage = '';
+    this.authService.login(this.model).then(((result: any) => {
+      if (result && result.success) {
         alert("You have successfully logged in.");
         this.router.navigateByUrl('/pages/dashboard');
+      } else if (result && result.reason === 'AccountDisabled') {
+        this.errorMessage = 'This account has been disabled. Please contact support.';
+        localStorage.clear();
       } else {
         alert("Login error");
         localStorage.clear();

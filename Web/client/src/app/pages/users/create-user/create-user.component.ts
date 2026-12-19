@@ -16,8 +16,17 @@ export class CreateUserComponent implements OnInit, OnDestroy {
         email: '',
         mobile: '',
         password: '',
-        roleId: null
+        roleId: null,
+        active: true
     };
+
+  /** Mirrors Entity.SystemUsers.DefaultAdminEmail on the backend. */
+  private readonly defaultAdminEmail = 'admin@happywarehouse.com';
+
+  /** True only while editing the built-in administrator. */
+  get isDefaultAdmin(): boolean {
+    return (this.model?.email || '').toLowerCase() === this.defaultAdminEmail;
+  }
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: any,
     public dialogRef: MatDialogRef<CreateUserComponent>, 
@@ -90,7 +99,8 @@ ngOnDestroy(): void {
       email: '',
       mobile: '',
       password: '',
-      roleId: null
+      roleId: null,
+      active: true
   };
 }
 }

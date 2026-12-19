@@ -1,4 +1,4 @@
-﻿using Entity;
+using Entity;
 using System;
 using System.ComponentModel.DataAnnotations;
 
@@ -19,5 +19,12 @@ namespace DTO
         [Required(ErrorMessage = "Role is required.")]
 
         public Guid? RoleId { get; set; }
+
+        /// <summary>
+        /// Nullable on purpose: a non-nullable bool defaults to false, so [Required]
+        /// could never fail and an omitted field would silently create a disabled user.
+        /// </summary>
+        [Required(ErrorMessage = "Active is required.")]
+        public bool? Active { get; set; }
     }
 }

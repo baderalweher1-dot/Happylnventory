@@ -24,6 +24,12 @@ namespace Entity
         public Guid? RoleId { get; set; }
         [ForeignKey("RoleId")]
         public Role Role { get; set; }
+
+        /// <summary>
+        /// Soft deletion. Separate from <see cref="ParentEntity.Active"/>, which
+        /// controls whether the account may sign in. Deleting never changes Active.
+        /// </summary>
+        public bool IsDeleted { get; set; } = false;
     }
 }
 

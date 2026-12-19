@@ -1,4 +1,4 @@
-﻿using DTO;
+using DTO;
 using Entity.WorkContext;
 using System;
 using System.Collections.Generic;
@@ -10,6 +10,6 @@ namespace Domain.Interface
 {
     public interface IAuthService
     {
-        Task<LoggedInUser> LoginUser(LoginUser model);
+        Task<LoginResult> LoginUser(LoginUser model);
     }
 }

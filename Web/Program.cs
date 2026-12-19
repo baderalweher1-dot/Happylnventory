@@ -149,6 +149,11 @@ using (var scope = app.Services.CreateScope())
 
         if (!dbContext.WarehouseItems.Any())
             SeedItems.Seed(dbContext);
+
+        // Runs unconditionally: the bulk seeders above only fire on an empty table,
+        // so this is what guarantees the default admin exists (or is restored) when
+        // other users are already present.
+        SeedUser.EnsureDefaultAdmin(dbContext);
     }
     catch (Exception ex)
     {

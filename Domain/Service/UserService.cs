@@ -3,6 +3,7 @@ using Domain.Repositories;
 using DTO;
 using Entity;
 using Entity.Context;
+using Entity.Entity;
 using Entity.WorkContext;
 using Microsoft.EntityFrameworkCore;
 using SharedKernel;
@@ -28,6 +29,12 @@ public class UserService : IUserService
         if (userExists)
         {
             result.IsSuccessfull = false;
+            result.ErrorCodes.Add(Errors.EmailExists);
+            return result;
+        }
+        if (!await IsAllowedRoleAsync(form.RoleId))
+        {
+            result.IsSuccessfull = false;
             result.ErrorCodes.Add(Errors.ItemNotFound);
             return result;
         }
@@ -43,6 +50,8 @@ public class UserService : IUserService
             PasswordSalt = passwordSalt,
             Mobile = form.Mobile,
             RoleId = form.RoleId,
+            Active = form.Active ?? true,
+            IsDeleted = false,
             CreatedBy = CurrentId,
             CreatedOn = DateTime.UtcNow
         };
@@ -77,6 +86,7 @@ public class UserService : IUserService
             Email = user.Email,
             Mobile = user.Mobile,
             RoleId = user.RoleId,
+            Active = user.Active,
         };
         result.Result = form;
         return result;
@@ -98,13 +108,28 @@ public class UserService : IUserService
         if (usernameTaken)
         {
             result.IsSuccessfull = false;
+            result.ErrorCodes.Add(Errors.EmailExists);
+            return result;
+        }
+        if (!await IsAllowedRoleAsync(form.RoleId))
+        {
+            result.IsSuccessfull = false;
             result.ErrorCodes.Add(Errors.ItemNotFound);
+            return result;
+        }
+        // The built-in administrator may never be deactivated.
+        var requestedActive = form.Active ?? user.Active;
+        if (SystemUsers.IsDefaultAdmin(user) && !requestedActive)
+        {
+            result.IsSuccessfull = false;
+            result.ErrorCodes.Add(Errors.OperationNotAllowed);
             return result;
         }
         user.FullName = form.FullName;
         user.Email = form.Email;
         user.Mobile = form.Mobile;
         user.RoleId = form.RoleId;
+        user.Active = requestedActive;
         user.ModifiedBy = "System";
         user.ModifiedOn = DateTime.UtcNow;
         await _repository.SaveAsync();
@@ -114,8 +139,9 @@ public class UserService : IUserService
     public async Task<DataTable<UserList>> GetUsersDataTable(UserFilter param)
     {
         bool fiteredByKeyword = !string.IsNullOrEmpty(param.Keyword);
+        // Deleted users are hidden; inactive users stay visible with their status.
         var query = _context.Users
-                             .Where(item => item.Active
+                             .Where(item => !item.IsDeleted
                                     &&
                                      (fiteredByKeyword ?
                                        item.FullName.Contains(param.Keyword)
@@ -135,7 +161,8 @@ public class UserService : IUserService
                             Email = item.Email,
                             Mobile = item.Mobile,
                             FullName = item.FullName,
-                            RoleName = item.RoleId.HasValue ? item.Role.Name : null
+                            RoleName = item.RoleId.HasValue ? item.Role.Name : null,
+                            Active = item.Active
                         }).ToListAsync();
         var result = new DataTable<UserList>
         {
@@ -154,13 +181,39 @@ public class UserService : IUserService
         {
             result.IsSuccessfull = false;
             result.ErrorCodes.Add(Errors.ItemNotFound);
+            return result;
         }
-        else
+        // The built-in administrator may never be deleted.
+        if (SystemUsers.IsDefaultAdmin(user))
         {
-            user.Active = false;
-            await _repository.SaveAsync();
+            result.IsSuccessfull = false;
+            result.ErrorCodes.Add(Errors.OperationNotAllowed);
+            return result;
         }
+        // Soft delete only. Active is deliberately left untouched so the
+        // account's enabled state survives a future restore.
+        user.IsDeleted = true;
+        await _repository.SaveAsync();
         return result;
+    }
+
+    /// <summary>
+    /// A role is assignable only when it exists and maps to one of the three
+    /// allowed roles: Admin, Management, Auditor.
+    /// </summary>
+    private async Task<bool> IsAllowedRoleAsync(Guid? roleId)
+    {
+        if (!roleId.HasValue)
+            return false;
+
+        // Fully qualified: RoleEnum exists in both Entity.Entity and SharedKernel,
+        // and Role.Code is the Entity.Entity one.
+        return await _context.Roles.AnyAsync(r =>
+            r.Id == roleId.Value
+            && r.Code.HasValue
+            && (r.Code == Entity.Entity.RoleEnum.Admin
+             || r.Code == Entity.Entity.RoleEnum.Management
+             || r.Code == Entity.Entity.RoleEnum.Auditor));
     }
     public async Task<User> GetUserById(Guid id)
     {
@@ -187,6 +240,7 @@ public class UserService : IUserService
             Email = user.Email,
             Mobile = user.Mobile,
             RoleId = user.RoleId,
+            Active = user.Active,
         };
         return form;
     }

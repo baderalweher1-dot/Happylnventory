@@ -99,12 +99,10 @@ export class UsersService {
     return new Promise((resolve, reject) => {
       this.http.delete('User/DeleteUser/' + id)
         .subscribe({
+          // Resolve the whole OperationResult so the caller can read its
+          // Errors list (e.g. the default-admin rejection).
           next: (response: any) => {
-            if (response.isSuccessfull) {
-              resolve(true);
-            } else {
-              resolve(false);
-            }
+            resolve(response);
           },
           error: () => {
             resolve(false);

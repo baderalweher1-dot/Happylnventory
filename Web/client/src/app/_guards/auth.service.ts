@@ -18,13 +18,18 @@ export class AuthService {
             const user = response;
             if (user && user.accessToken) {
               localStorage.setItem('token', user.accessToken);
-              resolve(true);
+              resolve({ success: true });
             } else {
-              resolve(false);
+              resolve({ success: false });
             }
           },
-          error: () => {
-            resolve(false);
+          // 403 + { reason: 'AccountDisabled' } means the credentials were
+          // correct but the account is switched off.
+          error: (err: any) => {
+            const reason = err && err.status === 403 && err.error
+              ? err.error.reason
+              : null;
+            resolve({ success: false, reason: reason });
           }
         });
     });
