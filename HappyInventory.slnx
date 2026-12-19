@@ -3,4 +3,5 @@
   <Project Path="Entity/Entity.csproj" />
   <Project Path="SharedKernel/SharedKernel.csproj" />
   <Project Path="Web/Web.csproj" />
+  <Project Path="Tests/Domain.UnitTests/Domain.UnitTests.csproj" />
 </Solution>

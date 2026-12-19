@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+
+          <!-- Measure production assemblies only. The test assembly
+               (Domain.UnitTests) is deliberately absent from this list, so test
+               code is never counted as production coverage. -->
+          <Include>[Domain]*,[Entity]*,[SharedKernel]*</Include>
+
+          <!-- EF Core migrations and designer files are generated scaffolding. -->
+          <ExcludeByFile>**/Migrations/*.cs</ExcludeByFile>
+
+          <!-- CompilerGeneratedAttribute is deliberately NOT excluded: every async
+               method compiles into a [CompilerGenerated] state machine, so excluding
+               it would silently drop nearly all service logic from the report.
+               Coverlet maps those state machines back to the original methods. -->
+          <ExcludeByAttribute>Obsolete,GeneratedCodeAttribute</ExcludeByAttribute>
+
+          <!-- Trivial auto-property getters/setters would inflate the numbers. -->
+          <SkipAutoProps>true</SkipAutoProps>
+
+          <DeterministicReport>false</DeterministicReport>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>
