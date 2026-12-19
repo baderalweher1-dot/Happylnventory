@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<coverage line-rate="0.3383" branch-rate="0.24109999999999998" version="1.9" timestamp="1797645035" lines-covered="339" lines-valid="1002" branches-covered="41" branches-valid="170">
+<coverage line-rate="0.34020000000000006" branch-rate="0.24109999999999998" version="1.9" timestamp="1797645843" lines-covered="342" lines-valid="1005" branches-covered="41" branches-valid="170">
   <sources>
     <source>D:\TFS\HappyInventory\HappyInventory\</source>
   </sources>
   <packages>
-    <package name="Domain" line-rate="0.4115" branch-rate="0.35710000000000003" complexity="135">
+    <package name="Domain" line-rate="0.4138" branch-rate="0.35710000000000003" complexity="135">
       <classes>
         <class name="Entity.Repositories.Repository`1" filename="Domain\Repositories\Repository.cs" line-rate="0" branch-rate="1" complexity="2">
           <methods>
@@ -453,19 +453,22 @@
                 <line number="27" hits="5" branch="False" />
                 <line number="28" hits="5" branch="False" />
                 <line number="29" hits="5" branch="False" />
-                <line number="31" hits="5" branch="True" condition-coverage="100% (2/2)">
+                <line number="30" hits="5" branch="False" />
+                <line number="32" hits="5" branch="True" condition-coverage="100% (2/2)">
                   <conditions>
-                    <condition number="113" type="jump" coverage="100%" />
+                    <condition number="180" type="jump" coverage="100%" />
                   </conditions>
                 </line>
-                <line number="32" hits="2" branch="False" />
-                <line number="34" hits="5" branch="False" />
-                <line number="35" hits="5" branch="False" />
-                <line number="36" hits="5" branch="False" />
+                <line number="33" hits="2" branch="False" />
+                <line number="34" hits="2" branch="False" />
+                <line number="35" hits="2" branch="False" />
                 <line number="37" hits="5" branch="False" />
                 <line number="38" hits="5" branch="False" />
                 <line number="39" hits="5" branch="False" />
                 <line number="40" hits="5" branch="False" />
+                <line number="41" hits="5" branch="False" />
+                <line number="42" hits="5" branch="False" />
+                <line number="43" hits="5" branch="False" />
               </lines>
             </method>
           </methods>
@@ -473,19 +476,22 @@
             <line number="27" hits="5" branch="False" />
             <line number="28" hits="5" branch="False" />
             <line number="29" hits="5" branch="False" />
-            <line number="31" hits="5" branch="True" condition-coverage="100% (2/2)">
+            <line number="30" hits="5" branch="False" />
+            <line number="32" hits="5" branch="True" condition-coverage="100% (2/2)">
               <conditions>
-                <condition number="113" type="jump" coverage="100%" />
+                <condition number="180" type="jump" coverage="100%" />
               </conditions>
             </line>
-            <line number="32" hits="2" branch="False" />
-            <line number="34" hits="5" branch="False" />
-            <line number="35" hits="5" branch="False" />
-            <line number="36" hits="5" branch="False" />
+            <line number="33" hits="2" branch="False" />
+            <line number="34" hits="2" branch="False" />
+            <line number="35" hits="2" branch="False" />
             <line number="37" hits="5" branch="False" />
             <line number="38" hits="5" branch="False" />
             <line number="39" hits="5" branch="False" />
             <line number="40" hits="5" branch="False" />
+            <line number="41" hits="5" branch="False" />
+            <line number="42" hits="5" branch="False" />
+            <line number="43" hits="5" branch="False" />
           </lines>
         </class>
         <class name="Domain.Service.DashboardService/&lt;GetWarehouseStatusesAsync&gt;d__2" filename="Domain\Service\DashboardService.cs" line-rate="1" branch-rate="1" complexity="1">
@@ -2985,9 +2991,9 @@
             </method>
             <method name=".ctor" signature="(Microsoft.EntityFrameworkCore.DbContextOptions`1&lt;Entity.Context.AppDbContext&gt;)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="13" hits="54" branch="False" />
-                <line number="14" hits="54" branch="False" />
-                <line number="16" hits="54" branch="False" />
+                <line number="13" hits="55" branch="False" />
+                <line number="14" hits="55" branch="False" />
+                <line number="16" hits="55" branch="False" />
               </lines>
             </method>
           </methods>
@@ -3001,9 +3007,9 @@
             <line number="35" hits="1" branch="False" />
             <line number="36" hits="1" branch="False" />
             <line number="38" hits="1" branch="False" />
-            <line number="13" hits="54" branch="False" />
-            <line number="14" hits="54" branch="False" />
-            <line number="16" hits="54" branch="False" />
+            <line number="13" hits="55" branch="False" />
+            <line number="14" hits="55" branch="False" />
+            <line number="16" hits="55" branch="False" />
           </lines>
         </class>
       </classes>

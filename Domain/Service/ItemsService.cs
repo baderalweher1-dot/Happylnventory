@@ -68,7 +68,7 @@ namespace Domain.Service
                 if (itemExists)
                 {
                     result.IsSuccessfull = false;
-                    result.ErrorCodes.Add(Errors.ItemNotFound);
+                    result.ErrorCodes.Add(Errors.NameFieldAlreadyExist);
                     return result;
                 }
                 var item = new WarehouseItem
@@ -164,7 +164,7 @@ namespace Domain.Service
             item.CostPrice = form.CostPrice;
             item.MsrpPrice = form.MsrpPrice;
             item.Qty = form.Qty;
-            item.WarehouseId = item.WarehouseId;
+            item.WarehouseId = form.WarehouseId;
             item.ModifiedBy = "System";
             item.ModifiedOn = DateTime.UtcNow;
             await _repository.SaveAsync();

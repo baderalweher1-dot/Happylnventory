@@ -19,17 +19,20 @@ namespace Domain.Service
                 .Select(w => new WarehouseStatusDto
                 {
                     WarehouseName = w.Name,
-                    InventoryCount = w.Items.Count()
+                    InventoryCount = w.Items.Count(i => i.Active)
                 }).ToListAsync();
         }
 
         public async Task<List<ItemQuantityDto>> GetTopItemsAsync(bool high)
         {
             var query = _context.WarehouseItems
+                .Where(i => i.Active)
                 .OrderByDescending(i => i.Qty);
 
             if (!high)
-                query = _context.WarehouseItems.OrderBy(i => i.Qty);
+                query = _context.WarehouseItems
+                    .Where(i => i.Active)
+                    .OrderBy(i => i.Qty);
 
             return await query.Take(10)
                 .Select(i => new ItemQuantityDto

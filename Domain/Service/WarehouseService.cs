@@ -31,7 +31,7 @@ namespace Domain.Service
                 if (warehousExists)
                 {
                     result.IsSuccessfull = false;
-                    result.ErrorCodes.Add(Errors.ItemNotFound);
+                    result.ErrorCodes.Add(Errors.NameFieldAlreadyExist);
                     return result;
                 }
                 var warehouse = new Warehouse
@@ -196,7 +196,7 @@ namespace Domain.Service
             if (warehouseTaken)
             {
                 result.IsSuccessfull = false;
-                result.ErrorCodes.Add(Errors.ItemNotFound); 
+                result.ErrorCodes.Add(Errors.NameFieldAlreadyExist);
                 return result;
             }
             warehouse.Name = form.Name;

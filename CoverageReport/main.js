@@ -291,7 +291,7 @@ var assemblies = [
     "name": "Domain",
     "classes": [
       { "name": "Domain.Service.AuthService", "rp": "Domain_AuthService.html", "cl": 56, "ucl": 12, "cal": 68, "tl": 119, "cb": 22, "tb": 30, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Domain.Service.DashboardService", "rp": "Domain_DashboardService.html", "cl": 23, "ucl": 0, "cal": 23, "tl": 42, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Domain.Service.DashboardService", "rp": "Domain_DashboardService.html", "cl": 26, "ucl": 0, "cal": 26, "tl": 45, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Domain.Service.ItemsService", "rp": "Domain_ItemsService.html", "cl": 94, "ucl": 53, "cal": 147, "tl": 193, "cb": 5, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Domain.Service.LogsService", "rp": "Domain_LogsService.html", "cl": 0, "ucl": 51, "cal": 51, "tl": 80, "cb": 0, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Domain.Service.UserService", "rp": "Domain_UserService.html", "cl": 68, "ucl": 157, "cal": 225, "tl": 291, "cb": 7, "tb": 32, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
